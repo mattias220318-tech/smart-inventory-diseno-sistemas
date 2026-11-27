@@ -1,0 +1,123 @@
+' HA-15 · Evidencia SOLID — diagrama de clases de Inventario, Reposición y Flota
+' Autor: Mattias Carvajal (dibujo final: José Rosero) · Revisor: José Rosero · Versión 0.1 · 2026-11-24
+@startuml solid-clases
+title Evidencia SOLID — interfaces de Inventario, Reposición y Flota
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "Inventario" {
+  interface ConsultaExistencias <<puerto de entrada>> {
+    +saldoPorUbicacion(sku, ubicacion)
+    +historialLote(lote)
+  }
+  interface ReservaStock <<puerto de entrada>> {
+    +reservar(solicitud)
+    +consumir(idReserva)
+    +liberar(idReserva, motivo)
+  }
+  interface AjusteStock <<puerto de entrada>> {
+    +ajustar(lote, cantidad, motivo)
+  }
+  interface RegistroMovimientos <<puerto de entrada>> {
+    +registrarRecepcion(recepcion)
+    +registrarTransferencia(transferencia)
+  }
+
+  class ServicioConsulta
+  class ServicioReservas
+  class ServicioAjustes
+  class ServicioMovimientos
+
+  class AsignadorLotes
+  interface PoliticaSeleccionLote <<Strategy>> {
+    +seleccionar(lotes, cantidad, fechaEntrega)
+  }
+  class PoliticaFEFO
+  class PoliticaFIFO <<futura>>
+
+  class Reserva
+  interface EstadoReserva <<State>>
+
+  interface RepositorioLotes <<puerto de salida>>
+  interface PublicadorEventos <<puerto de salida>>
+  class AdaptadorRepositorio <<adaptador>>
+  class AdaptadorOutbox <<adaptador>>
+
+  ServicioConsulta ..|> ConsultaExistencias
+  ServicioReservas ..|> ReservaStock
+  ServicioAjustes ..|> AjusteStock
+  ServicioMovimientos ..|> RegistroMovimientos
+
+  ServicioReservas --> AsignadorLotes
+  AsignadorLotes --> PoliticaSeleccionLote
+  PoliticaFEFO ..|> PoliticaSeleccionLote
+  PoliticaFIFO ..|> PoliticaSeleccionLote
+  ServicioReservas --> Reserva
+  Reserva --> EstadoReserva
+
+  ServicioReservas --> RepositorioLotes
+  ServicioReservas --> PublicadorEventos
+  ServicioMovimientos --> RepositorioLotes
+  ServicioMovimientos --> PublicadorEventos
+  ServicioAjustes --> RepositorioLotes
+  ServicioConsulta --> RepositorioLotes
+  AdaptadorRepositorio ..|> RepositorioLotes
+  AdaptadorOutbox ..|> PublicadorEventos
+}
+
+package "Reposición y compras" {
+  class ConsumidorCambioSaldo
+  class ServicioSugerencias
+  class CalculadoraReposicion
+  interface PoliticaReposicion <<Strategy>> {
+    +calcular(sku, saldo, demanda, tiempoEntrega)
+  }
+  class PoliticaPuntoReorden
+  class PoliticaEstacional <<futura>>
+  interface RepositorioSugerencias <<puerto de salida>>
+
+  ConsumidorCambioSaldo --> ServicioSugerencias
+  ServicioSugerencias --> CalculadoraReposicion
+  ServicioSugerencias --> RepositorioSugerencias
+  CalculadoraReposicion --> PoliticaReposicion
+  PoliticaPuntoReorden ..|> PoliticaReposicion
+  PoliticaEstacional ..|> PoliticaReposicion
+}
+
+package "Flota" {
+  class ServicioDespacho
+  interface AdaptadorTransportista <<puerto de salida>> {
+    +solicitarRecogida(despacho)
+    +consultarEstado(idDespacho)
+  }
+  class AdaptadorTransportistaA
+  class AdaptadorTransportistaB
+  class AdaptadorPlataformaAMR
+
+  ServicioDespacho --> AdaptadorTransportista
+  AdaptadorTransportistaA ..|> AdaptadorTransportista
+  AdaptadorTransportistaB ..|> AdaptadorTransportista
+  AdaptadorPlataformaAMR ..|> AdaptadorTransportista
+}
+
+note top of CalculadoraReposicion
+  S: calcular reposición está separado
+  de registrar movimientos (otra capacidad).
+end note
+note bottom of PoliticaFIFO
+  O: se agrega sin modificar
+  ServicioReservas ni AsignadorLotes.
+end note
+note bottom of AdaptadorTransportistaB
+  L: cualquier adaptador sustituye
+  a otro sin romper ServicioDespacho.
+end note
+note right of AjusteStock
+  I: cuatro interfaces pequeñas
+  en lugar de una interfaz general.
+end note
+note bottom of AdaptadorOutbox
+  D: el dominio depende de puertos;
+  la infraestructura implementa.
+end note
+@enduml

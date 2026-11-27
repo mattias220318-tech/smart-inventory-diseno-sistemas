@@ -1,0 +1,80 @@
+' HA-08 · C4 nivel 3 — Componentes de Inventario
+' Autor: Mattias Carvajal · Revisor: Sebastián Granja · Versión 0.1 · 2026-11-24
+' [SUPUESTO] Nombres de contenedores alineados al C4 nivel 2 del contexto común; ajustar al glosario del README.
+@startuml c4-componentes-inventario
+!include <C4/C4_Component>
+
+LAYOUT_TOP_DOWN()
+title C4 nivel 3 — Componentes de Inventario (puertos y adaptadores)
+
+Container(bff, "Capa de aplicación (BFF)", "Coordina consultas y acciones del dashboard")
+Container(fulfillment, "Fulfillment", "Pedidos y preparación")
+Container(catalogo, "Catálogo", "SKU y ubicaciones")
+ContainerDb(dbInv, "Base Inventario", "Esquema propio", "Saldos, lotes, movimientos, reservas, Outbox")
+ContainerQueue(broker, "Broker de eventos", "Hechos de negocio")
+
+Container_Boundary(inv, "Inventario") {
+  Component(pConsulta, "ConsultaExistencias", "Puerto de entrada", "Saldo por ubicación y lote, historial")
+  Component(pReserva, "ReservaStock", "Puerto de entrada", "Reservar, liberar y consumir reservas")
+  Component(pMovimiento, "RegistroMovimientos", "Puerto de entrada", "Recepciones, salidas y transferencias")
+  Component(pAjuste, "AjusteStock", "Puerto de entrada", "Ajustes con motivo (operación sensible)")
+
+  Component(sRecepcion, "ServicioRecepcion", "Dominio", "Valida y registra recepciones (Flujo A)")
+  Component(sReservas, "ServicioReservas", "Dominio · State", "Ciclo de vida de la reserva")
+  Component(asignador, "AsignadorLotes", "Dominio · Strategy", "Usa una PoliticaSeleccionLote (FEFO por defecto)")
+  Component(sAjustes, "ServicioAjustes", "Dominio", "Aplica ajustes y deja auditoría")
+  Component(sConsulta, "ServicioConsulta", "Dominio", "Arma vistas de existencias")
+
+  Component(oRepo, "RepositorioLotes", "Puerto de salida", "Leer y guardar saldos, lotes y reservas")
+  Component(oPub, "PublicadorEventos", "Puerto de salida", "Registra hechos para publicar")
+  Component(oCat, "ConsultaCatalogo", "Puerto de salida", "Valida SKU y ubicación")
+
+  Component(aRepo, "AdaptadorRepositorio", "Adaptador", "Persistencia en la base de Inventario")
+  Component(aOutbox, "AdaptadorOutbox + Relay", "Adaptador", "Escribe en Outbox en la misma transacción y publica al broker")
+  Component(aCat, "AdaptadorCatalogo", "Adaptador", "Consulta a Catálogo")
+}
+
+Rel(bff, pConsulta, "Consulta existencias", "síncrona")
+Rel(bff, pMovimiento, "Registra recepción", "síncrona")
+Rel(bff, pAjuste, "Solicita ajuste", "síncrona")
+Rel(fulfillment, pReserva, "Solicita / consume reserva", "síncrona")
+
+Rel(pConsulta, sConsulta, "usa")
+Rel(pMovimiento, sRecepcion, "usa")
+Rel(pReserva, sReservas, "usa")
+Rel(pAjuste, sAjustes, "usa")
+Rel(sReservas, asignador, "pide lotes")
+
+Rel(sRecepcion, oRepo, "usa")
+Rel(sReservas, oRepo, "usa")
+Rel(sAjustes, oRepo, "usa")
+Rel(sConsulta, oRepo, "usa")
+Rel(sRecepcion, oPub, "usa")
+Rel(sReservas, oPub, "usa")
+Rel(sAjustes, oPub, "usa")
+Rel(sRecepcion, oCat, "usa")
+
+Rel(aRepo, oRepo, "implementa")
+Rel(aOutbox, oPub, "implementa")
+Rel(aCat, oCat, "implementa")
+
+Rel(aRepo, dbInv, "Lee y escribe")
+Rel(aOutbox, dbInv, "Escribe evento en Outbox")
+Rel(aOutbox, broker, "Publica hechos", "asíncrona")
+Rel(aCat, catalogo, "Valida SKU y ubicación", "síncrona")
+
+SHOW_LEGEND()
+
+note right of pReserva
+  I (SOLID): cuatro puertos de entrada
+  separados en lugar de una interfaz general.
+end note
+note right of asignador
+  O (SOLID): una política nueva (p. ej. FIFO)
+  se agrega sin modificar ServicioReservas.
+end note
+note bottom of oRepo
+  D (SOLID): el dominio depende de puertos;
+  los adaptadores dependen del dominio.
+end note
+@enduml

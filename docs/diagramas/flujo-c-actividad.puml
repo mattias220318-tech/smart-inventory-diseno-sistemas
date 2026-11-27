@@ -1,0 +1,76 @@
+' HU-08, HU-09, HU-10 · Flujo C — Reserva, FEFO y despacho (actividad)
+' Autor: Mattias Carvajal · Revisor: Sebastián Granja · Versión 0.1 · 2026-11-24
+@startuml flujo-c-actividad
+title Flujo C — Reserva, FEFO y despacho (actividad con carriles)
+
+|Coordinador de despacho|
+start
+:Confirma el pedido para preparación\n(desde el dashboard, vía capa de aplicación);
+
+|Fulfillment|
+:Pedido = Creado;
+:Solicita reserva a Inventario\n(SKU, cantidad, fecha de entrega) — síncrona;
+
+|Inventario|
+:Valida SKU y cantidad;
+:Filtra lotes elegibles\n(excluye vencidos y los que vencen antes de la entrega);
+:Ordena por vencimiento ascendente (FEFO);\ndesempate por fecha de recepción;
+if (¿Stock elegible suficiente?) then (sí)
+  :Asigna lotes y descuenta el disponible\n(transacción local + evento en Outbox);
+  :Confirma reserva con lotes y ubicaciones;
+  |Fulfillment|
+  :Pedido = Reservado;
+elseif (¿El pedido admite reserva parcial?) then (sí)
+  |Inventario|
+  :Reserva lo disponible\n(transacción local + Outbox);
+  :Confirma reserva parcial;
+  |Fulfillment|
+  :Pedido = Reserva parcial;\nnotifica faltante al coordinador;
+else (no)
+  |Inventario|
+  :Rechaza la reserva (sin stock elegible);
+  |Fulfillment|
+  :Pedido queda en espera de stock;\nnotifica al coordinador;
+  stop
+endif
+
+|Fulfillment|
+:Crea tarea de preparación\ncon lotes y ubicaciones (HU-09);
+:Pedido = En preparación;
+
+|Preparador|
+:Recoge los lotes indicados (picking);
+:Confirma la preparación;
+
+|Fulfillment|
+:Solicita a Inventario consumir la reserva;
+
+|Inventario|
+:Registra la salida y marca la reserva Consumida\n(transacción local + Outbox);
+
+|Fulfillment|
+:Pedido = Preparado;
+:Solicita despacho a Flota (HU-10)\n— protegido por Circuit Breaker;
+
+if (¿Flota responde?) then (sí)
+  |Flota|
+  if (¿Hay AMR o camión y muelle disponibles?) then (sí)
+    :Asigna AMR o camión y muelle;
+    :Calcula la ruta;
+    :Publica "Despacho asignado"\ny el progreso del despacho;
+  else (no)
+    :Deja la solicitud en cola;\npublica "Despacho en espera";
+    :Asigna cuando se libera un recurso;
+    :Publica "Despacho asignado";
+  endif
+  :Publica "Despacho completado";
+  |Fulfillment|
+  :Pedido = Despachado;
+  stop
+else (no · circuito abierto)
+  |Fulfillment|
+  :Pedido permanece en "Despacho solicitado";
+  :Reintenta más tarde con la misma solicitud\n(idempotente: no duplica el despacho);
+  stop
+endif
+@enduml

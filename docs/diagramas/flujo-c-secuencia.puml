@@ -1,0 +1,74 @@
+' HU-08, HU-09, HU-10 · Flujo C — Reserva, FEFO y despacho (secuencia)
+' Autor: Mattias Carvajal · Revisor: Sebastián Granja · Versión 0.1 · 2026-11-24
+' Convención: flecha llena (->) = interacción síncrona; flecha abierta (->>) = hecho de negocio asíncrono.
+@startuml flujo-c-secuencia
+title Flujo C — Reserva, FEFO y despacho (secuencia)
+autonumber
+
+actor "Coordinador de despacho" as coord
+actor "Preparador" as prep
+participant "Aplicación web del dashboard" as web
+participant "Capa de aplicación (BFF)" as bff
+participant "Fulfillment" as ful
+participant "Inventario" as inv
+database "Base Inventario" as dbinv
+queue "Broker de eventos" as broker
+participant "Flota" as flota
+participant "Proyección de lectura" as proy
+
+coord -> web : Confirmar pedido para preparación
+web -> bff : Confirmar pedido
+bff -> ful : Iniciar preparación del pedido
+ful -> inv : Solicitar reserva (SKU, cantidad, fecha de entrega)
+
+group Transacción local de Inventario
+  inv -> inv : Seleccionar lotes elegibles por FEFO
+  inv -> dbinv : Crear reserva, descontar disponible del lote\ny guardar "Stock reservado" en Outbox
+end
+
+alt Stock elegible suficiente
+  inv --> ful : Reserva confirmada (lotes y ubicaciones)
+else Stock insuficiente y el pedido admite parcial
+  inv --> ful : Reserva parcial (cantidad reservada y faltante)
+else Sin stock elegible
+  inv --> ful : Reserva rechazada
+  ful --> bff : Pedido en espera de stock
+  bff --> web : Mostrar aviso al coordinador
+  note over ful : En este camino el flujo termina aquí;\nel pedido se retoma cuando entra stock.
+end
+
+inv ->> broker : Stock reservado (vía relay del Outbox)
+broker ->> proy : Actualizar disponible vs reservado
+
+ful -> ful : Crear tarea de preparación (lotes y ubicaciones)
+ful --> bff : Tarea de preparación creada
+prep -> web : Confirmar picking terminado
+web -> bff : Confirmar preparación
+bff -> ful : Registrar preparación terminada
+ful -> inv : Consumir reserva
+
+group Transacción local de Inventario
+  inv -> dbinv : Registrar salida, reserva = Consumida\ny guardar "Salida registrada" en Outbox
+end
+inv --> ful : Reserva consumida
+inv ->> broker : Salida registrada
+
+ful -> flota : Solicitar despacho (vía Circuit Breaker)
+alt Flota disponible
+  flota -> flota : Asignar AMR o camión y muelle, calcular ruta
+  flota --> ful : Solicitud de despacho aceptada
+  flota ->> broker : Despacho asignado / progreso del despacho
+  broker ->> proy : Actualizar mapa de planta y muelles
+  opt Sin AMR ni camión libre
+    flota ->> broker : Despacho en espera
+  end
+  flota ->> broker : Despacho completado
+  broker ->> ful : Despacho completado
+  ful -> ful : Pedido = Despachado
+  ful ->> broker : Pedido despachado
+  broker ->> proy : Actualizar flujo de pedidos
+else Flota no responde (circuito abierto)
+  ful -> ful : Pedido permanece en "Despacho solicitado"
+  ful -> flota : Reintento posterior con la misma solicitud (idempotente)
+end
+@enduml

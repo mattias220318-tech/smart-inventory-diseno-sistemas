@@ -1,0 +1,19 @@
+# Secretos y configuración local (nunca en el repositorio)
+.env
+*.env
+*.key
+*.pem
+secrets/
+config.local.*
+
+# Exportaciones temporales y archivos del sistema
+*.tmp
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Herramientas locales
+plantuml.jar
+.vscode/
+.idea/

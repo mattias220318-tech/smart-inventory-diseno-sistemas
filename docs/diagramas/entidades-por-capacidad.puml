@@ -1,0 +1,67 @@
+' HA-09 · Entidades por capacidad (sin detalle de columnas)
+' Rol responsable: José Rosero · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Línea continua = relación dentro de la capacidad. Línea punteada = referencia por identificador entre capacidades.
+@startuml entidades-por-capacidad
+title Entidades por capacidad (relaciones entre capacidades solo por identificador)
+hide circle
+hide empty members
+skinparam linetype ortho
+
+package "Catálogo" {
+  entity SKU
+  entity Categoria
+  entity Bodega
+  entity Zona
+  entity Ubicacion
+  Categoria ||--o{ SKU
+  Bodega ||--o{ Zona
+  Zona ||--o{ Ubicacion
+}
+
+package "Inventario" {
+  entity Lote
+  entity Saldo
+  entity Movimiento
+  entity Reserva
+  entity Outbox
+  Lote ||--o{ Saldo
+  Lote ||--o{ Movimiento
+  Lote ||--o{ Reserva
+}
+
+package "Reposición y compras" {
+  entity Minimo
+  entity Alerta
+  entity Sugerencia
+  entity Proveedor
+  entity OrdenCompra
+  Alerta ||--o| Sugerencia
+  Sugerencia ||--o| OrdenCompra
+  Proveedor ||--o{ OrdenCompra
+}
+
+package "Fulfillment" {
+  entity Pedido
+  entity LineaPedido
+  entity TareaPreparacion
+  Pedido ||--o{ LineaPedido
+  Pedido ||--o| TareaPreparacion
+}
+
+package "Flota" {
+  entity AMR
+  entity Camion
+  entity Muelle
+  entity Ruta
+  entity CitaPatio
+  Muelle ||--o{ CitaPatio
+  Camion ||--o{ CitaPatio
+}
+
+Lote ..> SKU : idSKU
+Saldo ..> Ubicacion : idUbicacion
+Minimo ..> SKU : idSKU
+LineaPedido ..> SKU : idSKU
+TareaPreparacion ..> Reserva : idReserva
+Ruta ..> Pedido : idPedido
+@enduml

@@ -1,0 +1,41 @@
+' HU-11 · Telemetría de flota (secuencia)
+' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Convención: flecha llena (->) = interacción síncrona; flecha abierta (->>) = hecho asíncrono.
+@startuml telemetria-secuencia
+title HU-11 — Telemetría de AMR y camiones (secuencia)
+autonumber
+
+participant "Plataforma AMR" as amr
+participant "Transportistas" as trans
+participant "Gateway de telemetría" as gw
+participant "Flota" as flota
+queue "Broker de eventos" as broker
+participant "Proyección de lectura" as proy
+participant "Capa de aplicación (BFF)" as bff
+participant "Aplicación web del dashboard" as web
+
+loop Cada 2 s por AMR
+  amr ->> gw : Posición, batería y estado
+  gw ->> flota : Telemetría normalizada
+end
+loop Cada 60 s por camión en ruta
+  trans ->> gw : Posición y hora estimada de llegada
+  gw ->> flota : Telemetría normalizada
+end
+
+flota -> flota : Actualizar última posición conocida\ny progreso de cada despacho
+flota ->> broker : Posición agregada / Progreso de despacho
+broker ->> proy : Actualizar planta interna, patio y muelles
+
+web -> bff : Abrir planta interna o externa
+bff -> proy : Leer posiciones y estados
+proy --> bff : Posiciones con su hora de actualización
+bff --> web : Dibujar AMR, camiones y muelles
+
+alt Telemetría interrumpida más de 30 s
+  proy -> proy : Marcar el AMR "sin señal"\nconservando última posición y hora
+  proy --> bff : Estado "sin señal" (ADR-008)
+else Consumidor saturado (> 1.000 pendientes por 1 min)
+  flota -> flota : Escalar consumidores de telemetría (QS-ESC-01)
+end
+@enduml

@@ -2,6 +2,10 @@
 
 Historial del paquete de diseño. Cada versión corresponde a una etiqueta del repositorio ([ADR-009](docs/adr/ADR-009-versionamiento.md)).
 
+## Rama main (después de diseno-v1.1) — 2026-11-27
+
+- HA-21: presentación final de 21 diapositivas (PowerPoint y PDF) con diagramas, maquetas, autores y notas del orador; guion de presentación 1.1 ajustado a las diapositivas.
+
 ## diseno-v1.1 — 2026-11-27 · Sprint 4 (cambio editorial)
 
 - HA-21: informe resumido de 22 páginas (antes 86) con enlaces a cada artefacto del repositorio; se agrega la versión PDF y la fuente `docs/informe/informe.md`.

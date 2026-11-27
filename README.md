@@ -29,7 +29,7 @@ Los roles y el plan se acordaron en equipo. Los artefactos fueron redactados por
 | 7 | Política de versionamiento | [ADR-009](docs/adr/ADR-009-versionamiento.md) · [CHANGELOG](CHANGELOG.md) |
 | 8 | Propuesta visual del dashboard | [Dashboard](docs/dashboard/dashboard.md) · [Planta interna](docs/dashboard/planta-interna.png) · [Planta externa](docs/dashboard/planta-externa.png) |
 | — | Trazabilidad y revisión | [Matriz de trazabilidad](docs/trazabilidad/matriz.md) · [Revisión integral](docs/trazabilidad/revision-integral.md) |
-| — | Informe final y presentación | [Informe (PDF)](docs/informe/Informe_Smart_Inventory.pdf) · [Informe (Word)](docs/informe/Informe_Smart_Inventory.docx) · [Fuente del informe](docs/informe/informe.md) · [Guion de presentación](docs/informe/guion-presentacion.md) · [Analítica](docs/arquitectura/analitica.md) |
+| — | Informe final y presentación | [Informe (PDF)](docs/informe/Informe_Smart_Inventory.pdf) · [Informe (Word)](docs/informe/Informe_Smart_Inventory.docx) · [Fuente del informe](docs/informe/informe.md) · [Presentación (PowerPoint)](docs/informe/Presentacion_Smart_Inventory.pptx) · [Presentación (PDF)](docs/informe/Presentacion_Smart_Inventory.pdf) · [Guion de presentación](docs/informe/guion-presentacion.md) · [Analítica](docs/arquitectura/analitica.md) |
 
 ## Diagramas
 

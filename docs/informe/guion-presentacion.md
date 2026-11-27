@@ -5,20 +5,30 @@
 | Historia | HA-21 |
 | Rol responsable | Ramsés Díaz (Scrum Master) |
 | Elaborado por | Mattias Carvajal, con asistencia de IA |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 2026-11-27 |
 
 Recorrido vertical: **recepción → actualización de stock → alerta → reposición**, más la reserva con FEFO.
 
-| Minuto | Tema | Presenta (rol) | Qué mostrar |
-|---|---|---|---|
-| 0:00–1:30 | Problema, visión y MVP | Briana Palacios (PO) | Dolores D1–D6, declaración de visión, tabla dentro/fuera del MVP |
-| 1:30–4:00 | Límites y C4 | Sebastián Granja (arquitectura) | C4 contexto y contenedores; por qué monolito modular (ADR-001); una base por capacidad (ADR-002) |
-| 4:00–6:00 | Flujo A — recepción | Ramsés Díaz (SM) | Secuencia del Flujo A: transacción local + Outbox; qué pasa si cae el broker |
-| 6:00–8:00 | Flujo B — alerta y reposición | Briana Palacios (PO) | Reglas R-B1 a R-B7; aprobación con límite de monto; navegación desde la alerta |
-| 8:00–10:00 | Flujo C — reserva FEFO y despacho | Mattias Carvajal (diseño) | Regla FEFO con ejemplo; cómo se evita la doble asignación; Circuit Breaker |
-| 10:00–12:00 | Calidad, patrones y SOLID | Mattias Carvajal (diseño) | 3 escenarios de calidad con número; 6 patrones; un ejemplo de SOLID (Strategy → O) |
-| 12:00–14:00 | Dashboard, datos y versionamiento | José Rosero (diseño) | Plantas interna y externa; aviso de antigüedad; ADR-009 y etiquetas del repositorio |
-| 14:00–15:00 | Gestión del proyecto y cierre | Ramsés Díaz (SM) | Calendario de sprints, velocidad, riesgos que ocurrieron y lecciones |
+Diapositivas: [Presentacion_Smart_Inventory.pptx](Presentacion_Smart_Inventory.pptx) (21 diapositivas; cada una indica quién la presenta y trae notas del orador).
 
-**Diapositiva de autores:** equipo y roles como en el [README](../../README.md#equipo).
+| Minuto | Diapositivas | Tema | Presenta (rol) |
+|---|---|---|---|
+| 0:00–1:30 | 1–4 | Equipo, problema, metas y MVP | Briana Palacios (PO) |
+| 1:30–4:00 | 5–8 | Capacidades y límites; C4 contexto, contenedores y componentes | Sebastián Granja (arquitectura) |
+| 4:00–5:00 | 9 | Flujo A: recepción, transacción local y Outbox | Ramsés Díaz (SM) |
+| 5:00–6:00 | 10 | Flujo B: alerta, fórmula de reposición y aprobación | Briana Palacios (PO) |
+| 6:00–7:30 | 11 | Flujo C: regla FEFO con ejemplo, doble asignación y Circuit Breaker | Mattias Carvajal (diseño) |
+| 7:30–8:30 | 12 | Estados y matriz de 28 interacciones | José Rosero (diseño) |
+| 8:30–11:00 | 13–15 | Requisitos de calidad, 6 patrones y SOLID | Mattias Carvajal (diseño) |
+| 11:00–13:00 | 16–18 | ADR y versionamiento; dashboard interno y externo | José Rosero (diseño) |
+| 13:00–15:00 | 19–21 | Sprints y velocidad, recorrido integral y trazabilidad, cierre | Ramsés Díaz (SM) |
+
+**Diapositiva de autores:** la 2, con equipo, roles y contribuciones como en el [README](../../README.md#equipo).
+
+## Historial
+
+| Versión | Fecha | Cambio | Historia |
+|---|---|---|---|
+| 1.0 | 2026-11-27 | Guion inicial | HA-21 |
+| 1.1 | 2026-11-27 | Ajustado a las 21 diapositivas de la presentación | HA-21 |

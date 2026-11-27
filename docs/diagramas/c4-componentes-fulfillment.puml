@@ -1,0 +1,63 @@
+' HA-08 · C4 nivel 3 — Componentes de Fulfillment
+' Rol responsable: Sebastián Granja · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+@startuml c4-componentes-fulfillment
+!include <C4/C4_Component>
+
+LAYOUT_TOP_DOWN()
+title C4 nivel 3 — Componentes de Fulfillment (puertos y adaptadores)
+
+Container(bff, "Capa de aplicación (BFF)", "Coordina acciones del dashboard")
+Container(inventario, "Inventario", "Reservas y FEFO")
+Container(flota, "Flota", "AMR, camiones y muelles")
+ContainerDb(dbFul, "Base Fulfillment", "Esquema propio", "Pedidos, tareas, Outbox")
+ContainerQueue(broker, "Broker de eventos", "Hechos de negocio")
+
+Container_Boundary(ful, "Fulfillment") {
+  Component(pPedidos, "GestionPedidos", "Puerto de entrada", "Crear, confirmar y cancelar pedidos")
+  Component(pPreparacion, "PreparacionPedidos", "Puerto de entrada", "Confirmar picking")
+  Component(cFlota, "ConsumidorHechosFlota", "Puerto de entrada asíncrono", "Recibe 'Despacho completado' (idempotente)")
+
+  Component(sPedidos, "ServicioPedidos", "Dominio · State", "Ciclo de vida del pedido")
+  Component(sPreparacion, "ServicioPreparacion", "Dominio", "Crea y cierra tareas de preparación")
+  Component(sDespacho, "CoordinadorDespacho", "Dominio", "Decide cuándo solicitar despacho")
+
+  Component(oReserva, "PuertoReserva", "Puerto de salida", "Reservar, consumir y liberar stock")
+  Component(oDespacho, "PuertoDespacho", "Puerto de salida", "Solicitar despacho")
+  Component(oRepo, "RepositorioPedidos", "Puerto de salida", "Pedidos y tareas")
+  Component(oPub, "PublicadorEventos", "Puerto de salida", "Hechos del pedido")
+
+  Component(aReserva, "AdaptadorReservaInventario", "Adaptador", "Llama a Inventario")
+  Component(aFlota, "AdaptadorFlota + Circuit Breaker", "Adaptador", "Reintento idempotente; abre el circuito ante fallos")
+  Component(aRepo, "AdaptadorRepositorio", "Adaptador", "Persistencia en la base de Fulfillment")
+  Component(aOutbox, "AdaptadorOutbox + Relay", "Adaptador", "Publica al broker")
+}
+
+Rel(bff, pPedidos, "Confirma o cancela pedido", "síncrona")
+Rel(bff, pPreparacion, "Confirma picking", "síncrona")
+Rel(broker, cFlota, "Despacho completado", "asíncrona")
+
+Rel(pPedidos, sPedidos, "usa")
+Rel(pPreparacion, sPreparacion, "usa")
+Rel(cFlota, sPedidos, "cambia a Despachado")
+Rel(sPedidos, sPreparacion, "crea tarea")
+Rel(sPreparacion, sDespacho, "pedido preparado")
+
+Rel(sPedidos, oReserva, "usa")
+Rel(sPreparacion, oReserva, "consume reserva")
+Rel(sDespacho, oDespacho, "usa")
+Rel(sPedidos, oRepo, "usa")
+Rel(sPreparacion, oRepo, "usa")
+Rel(sPedidos, oPub, "usa")
+
+Rel(aReserva, oReserva, "implementa")
+Rel(aFlota, oDespacho, "implementa")
+Rel(aRepo, oRepo, "implementa")
+Rel(aOutbox, oPub, "implementa")
+
+Rel(aReserva, inventario, "Reserva / consume stock", "síncrona")
+Rel(aFlota, flota, "Solicita despacho", "síncrona")
+Rel(aRepo, dbFul, "Lee y escribe")
+Rel(aOutbox, broker, "Publica hechos del pedido", "asíncrona")
+
+SHOW_LEGEND()
+@enduml

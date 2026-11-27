@@ -1,5 +1,5 @@
 ' HA-08 · C4 nivel 3 — Componentes de Inventario
-' Autor: Mattias Carvajal · Revisor: Sebastián Granja · Versión 0.1 · 2026-11-24
+' Rol responsable: Mattias Carvajal · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27 (v0.1: 2026-11-24)
 ' [SUPUESTO] Nombres de contenedores alineados al C4 nivel 2 del contexto común; ajustar al glosario del README.
 @startuml c4-componentes-inventario
 !include <C4/C4_Component>

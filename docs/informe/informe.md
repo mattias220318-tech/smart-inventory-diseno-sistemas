@@ -323,7 +323,7 @@ Política definida en [ADR-009](../adr/ADR-009-versionamiento.md):
 3. **Encabezado y tabla de historial** en cada artefacto: historia, rol responsable, elaboración, versión y fecha.
 4. **ADR inmutables:** Propuesto → Aceptado → Reemplazado por ADR-N.
 5. **Commits trazables:** cada commit cita la historia (por ejemplo, `HA-07: C4 contexto y contenedores`).
-6. **Una etiqueta por sprint**, registrada en el [CHANGELOG](../../CHANGELOG.md).
+6. **Una etiqueta y una rama por sprint** (`sprint-1` a `sprint-4`), registradas en el [CHANGELOG](../../CHANGELOG.md). Los cambios se hacen en una rama de trabajo por historia (`ha-NN/descripcion`) y se unen a `main` con merge: [ramas](https://github.com/mattias220318-tech/smart-inventory-diseno-sistemas/branches).
 
 | Etiqueta | Sprint | Contenido |
 |---|---|---|

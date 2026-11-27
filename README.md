@@ -22,7 +22,7 @@ Los roles y el plan se acordaron en equipo. Los artefactos fueron redactados por
 
 | # | Entregable | Artefactos |
 |---|---|---|
-| 1 | Repositorio con README, tablero/backlog, historial de cambios, ramas y releases | Este README · [tablero](docs/sprints/tablero.md) · [backlog](docs/backlog/backlog.md) · [CHANGELOG](CHANGELOG.md) · etiquetas `diseno-v0.1` a `diseno-v1.0` |
+| 1 | Repositorio con README, tablero/backlog, historial de cambios, ramas y releases | Este README · [tablero](docs/sprints/tablero.md) · [backlog](docs/backlog/backlog.md) · [CHANGELOG](CHANGELOG.md) · etiquetas `diseno-v0.1` a `diseno-v1.1` · ramas `sprint-1` a `sprint-4` ([ver ramas](https://github.com/mattias220318-tech/smart-inventory-diseno-sistemas/branches)) |
 | 2 | Visión, interesados, MVP, épicas, historias y criterios de aceptación | [Visión](docs/vision/vision.md) · [MVP y épicas](docs/vision/mvp.md) · [Backlog](docs/backlog/backlog.md) |
 | 3 | Registro de cuatro sprints | [Gestión de sprints](docs/sprints/README.md) · [S1](docs/sprints/sprint-1/sprint-1.md) · [S2](docs/sprints/sprint-2/sprint-2.md) · [S3](docs/sprints/sprint-3/sprint-3.md) · [S4](docs/sprints/sprint-4/sprint-4.md) · [Riesgos](docs/sprints/riesgos.md) |
 | 4 | Documento de arquitectura: límites, propiedad de datos, C4, flujos UML, requisitos de calidad y ADR | [Documento de arquitectura](docs/arquitectura/README.md) · [Límites](docs/arquitectura/limites.md) · [Propiedad de datos](docs/arquitectura/propiedad-datos.md) · [Flujos A, B y C](docs/arquitectura/flujos.md) · [Estados](docs/arquitectura/estados.md) · [Requisitos de calidad](docs/calidad/requisitos.md) · [Seguridad](docs/calidad/seguridad.md) · [ADR](docs/adr/) |
@@ -32,6 +32,19 @@ Los roles y el plan se acordaron en equipo. Los artefactos fueron redactados por
 | 8 | Propuesta visual del dashboard | [Dashboard](docs/dashboard/dashboard.md) · [Planta interna](docs/dashboard/planta-interna.png) · [Planta externa](docs/dashboard/planta-externa.png) · [Prototipo navegable](https://mattias220318-tech.github.io/smart-inventory-diseno-sistemas/prototipo/) |
 | — | Trazabilidad y revisión | [Matriz de trazabilidad](docs/trazabilidad/matriz.md) · [Revisión integral](docs/trazabilidad/revision-integral.md) |
 | — | Informe final y presentación | [Informe (PDF)](docs/informe/Informe_Smart_Inventory.pdf) · [Informe (Word)](docs/informe/Informe_Smart_Inventory.docx) · [Fuente del informe](docs/informe/informe.md) · [Presentación (PowerPoint)](docs/informe/Presentacion_Smart_Inventory.pptx) · [Presentación (PDF)](docs/informe/Presentacion_Smart_Inventory.pdf) · [Guion de presentación](docs/informe/guion-presentacion.md) · [Analítica](docs/arquitectura/analitica.md) |
+
+## Ramas y versiones
+
+| Rama | Contenido |
+|---|---|
+| `main` | Versión vigente del paquete de diseño |
+| `sprint-1` | Incremento del Sprint 1 (= etiqueta `diseno-v0.1`) |
+| `sprint-2` | Incremento del Sprint 2 (= `diseno-v0.2`) |
+| `sprint-3` | Incremento del Sprint 3 (= `diseno-v0.3`) |
+| `sprint-4` | Incremento del Sprint 4 (= `diseno-v1.0`) |
+| `ha-NN/descripcion` | Rama de trabajo de una historia; se une a `main` con merge y luego se elimina |
+
+Cada rama de sprint conserva el paquete tal como quedó al cerrar ese sprint, para comparar versiones de cualquier diagrama o ADR. El flujo de ramas del software (CI/CD, releases de código) corresponde a Desarrollo de Software Moderno (ADR-009).
 
 ## Diagramas
 

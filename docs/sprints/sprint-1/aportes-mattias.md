@@ -3,12 +3,13 @@
 | Campo | Valor |
 |---|---|
 | Historias | HA-04 (apoyo), HA-05 (apoyo) |
-| Autor | Mattias Carvajal |
-| Revisor | HA-04: Sebastián Granja · HA-05: Ramsés Díaz |
-| Versión | 0.1 |
-| Fecha | 2026-11-24 |
+| Rol responsable | Mattias Carvajal |
+| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Revisión | Revisión integral HA-20 |
+| Versión | 1.0 |
+| Fecha | 2026-11-27 |
 
-Este archivo agrupa los dos insumos que entrego en el Sprint 1. Sebastián integra la parte 1 en `docs/arquitectura/limites.md` y Ramsés integra la parte 2 en `docs/sprints/riesgos.md`.
+Este archivo agrupa los dos insumos del Sprint 1. La parte 1 se integró en [limites.md](../../arquitectura/limites.md) y la parte 2 en [riesgos.md](../riesgos.md).
 
 ---
 
@@ -51,4 +52,11 @@ Exposición = probabilidad × impacto.
 - [x] Cada capacidad declara qué no debe hacer (mezcla a evitar).
 - [x] Patrones candidatos propuestos por capacidad.
 - [x] Cuatro riesgos técnicos pedidos (broker, duplicados, reservas concurrentes, transportistas) más dos adicionales.
-- [ ] Revisado por Sebastián (parte 1) y Ramsés (parte 2).
+- [x] Integrado en [limites.md](../../arquitectura/limites.md) y [riesgos.md](../riesgos.md).
+
+## Historial
+
+| Versión | Fecha | Cambio | Historia |
+|---|---|---|---|
+| 0.1 | 2026-11-24 | Primera versión | HA-04, HA-05 |
+| 1.0 | 2026-11-27 | Encabezado común, nombres alineados con el glosario y el C4 nivel 2 | HA-20 |

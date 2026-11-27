@@ -252,7 +252,7 @@ Se escribieron **23 escenarios** verificables (fuente, estímulo, entorno, artef
 
 ## 6. Patrones de software
 
-Se usan 6 patrones, cada uno ubicado en un componente del C4 y con su ADR. El informe completo explica cómo funciona cada patrón aquí y qué alternativa se descartó: [Informe de patrones](../patrones/informe.md).
+Se usan 8 patrones, cada uno ubicado en un componente del C4 y con su ADR; Observer y Command también se pueden ver funcionando en el prototipo. El informe completo explica cómo funciona cada patrón aquí y qué alternativa se descartó: [Informe de patrones](../patrones/informe.md).
 
 | Patrón | Problema | Ubicación | Beneficio | Costo y límite |
 |---|---|---|---|---|
@@ -262,6 +262,8 @@ Se usan 6 patrones, cada uno ubicado en un componente del C4 y con su ADR. El in
 | State (HA-10) | Transiciones inválidas de pedido, reserva y orden | Fulfillment, Inventario, Reposición | Reglas de transición en un solo lugar | Una clase por estado; no coordina estados entre capacidades |
 | Strategy (ADR-007) | FEFO y reposición cambian por decisión de negocio | AsignadorLotes (Inventario), CalculadoraReposicion (Reposición) | Nueva política = nueva clase | Hay que documentar qué política aplica a cada categoría |
 | Circuit Breaker + reintento (ADR-006) | Flota o transportistas lentos bloquean pedidos | Fulfillment → Flota; Flota → transportistas | La bodega sigue reservando y preparando | Pedidos demorados con el circuito abierto; solo reintentos idempotentes |
+| Observer (ADR-003, ADR-005) | Inventario tendría que llamar a cada capacidad interesada en sus cambios | Broker: Inventario, Reposición, Fulfillment y Flota publican; Reposición, Fulfillment, proyección y Lakehouse se suscriben | Agregar un consumidor no cambia al publicador | Recorrido más difícil de seguir; no sirve si se necesita respuesta inmediata |
+| Command (ADR-002, ADR-005) | Permisos, auditoría e idempotencia repetidos en cada acción | Capa de aplicación: despachador de comandos hacia la capacidad dueña | Seguridad y auditoría en un solo lugar; nueva acción = nuevo comando | Una clase por comando; las consultas no son comandos |
 
 ## 7. Principios SOLID
 
@@ -381,7 +383,7 @@ La usan el coordinador de despacho y el jefe de patio. Permite decidir a qué mu
 
 ### Prototipo navegable
 
-Para ver el diseño funcionando hay un prototipo web: [https://mattias220318-tech.github.io/smart-inventory-diseno-sistemas/prototipo/](https://mattias220318-tech.github.io/smart-inventory-diseno-sistemas/prototipo/). Cada capacidad es un módulo con sus propios datos y se comunica por comandos, consultas o hechos en un broker en memoria. Permite recorrer los flujos A, B y C con distintos roles y simular la caída del broker, hechos duplicados y la caída de Flota (Circuit Breaker). Los datos son de ejemplo y no se conecta a servicios reales. Código: [prototipo](../../prototipo/index.html).
+Para ver el diseño funcionando hay un prototipo web: [https://mattias220318-tech.github.io/smart-inventory-diseno-sistemas/prototipo/](https://mattias220318-tech.github.io/smart-inventory-diseno-sistemas/prototipo/). Cada capacidad es un módulo con sus propios datos. Las acciones del usuario son comandos que un despachador (Command) verifica por rol, audita y entrega a la capacidad dueña; los hechos viajan por un broker en memoria a sus suscriptores (Observer), y un mapa animado muestra cada mensaje. Permite recorrer los flujos A, B y C con usuarios de distintos roles, hacer transferencias y ajustes con segundo supervisor, avanzar el reloj para que venzan reservas y lotes, ver la analítica del Lakehouse y simular la caída del broker, hechos duplicados y la caída de Flota (Circuit Breaker). Los datos son de ejemplo y no se conecta a servicios reales. Código: [prototipo](../../prototipo/index.html).
 
 ![Prototipo navegable](../../prototipo/captura-dashboard.png)
 

@@ -4,6 +4,9 @@ Historial del paquete de diseño. Cada versión corresponde a una etiqueta del r
 
 ## Rama main (después de diseno-v1.1) — 2026-11-27
 
+- HA-14: informe de patrones 1.1 con P7 Observer y P8 Command; tabla del informe, diapositiva de patrones y revisión integral actualizadas.
+- HU-12 a HU-15: prototipo 2.0 con despachador de comandos, suscriptores visibles, mapa de arquitectura animado, usuarios por rol, transferencias y ajustes con segundo supervisor, reloj simulado (vencimiento de reservas y lotes), analítica del Lakehouse y planta con AMR en movimiento.
+
 - HA-18: una rama por sprint (`sprint-1` a `sprint-4`) en el estado de cada incremento; convención de ramas de trabajo `ha-NN/descripcion` unidas a `main` con merge; README e informe actualizados.
 
 - HA-21: presentación final de 22 diapositivas (PowerPoint y PDF) con diagramas, maquetas, autores y notas del orador; guion de presentación 1.1 ajustado a las diapositivas.

@@ -6,7 +6,7 @@
 | Rol responsable | Mattias Carvajal |
 | Elaborado por | Mattias Carvajal, con asistencia de IA |
 | Revisión | Revisión integral HA-20 |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 2026-11-27 |
 | Diagrama | `docs/diagramas/solid-clases.puml` |
 
@@ -135,3 +135,4 @@ ServicioReservas.reservar(solicitud):
 |---|---|---|---|
 | 0.1 | 2026-11-24 | Primera versión | HA-15 |
 | 1.0 | 2026-11-27 | Encabezado común, nombres alineados con el glosario y el C4 nivel 2 | HA-20 |
+| 1.1 | 2026-11-27 | Diagrama de clases en disposición vertical, con cada nota junto a su clase | HA-21 |

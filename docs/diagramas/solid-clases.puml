@@ -1,9 +1,10 @@
 ' HA-15 · Evidencia SOLID — diagrama de clases de Inventario, Reposición y Flota
-' Rol responsable: Mattias Carvajal · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27 (v0.1: 2026-11-24)
+' Rol responsable: Mattias Carvajal · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.1 · 2026-11-27 (v1.1: diseño vertical y notas junto a cada clase para que sea legible en el informe; v1.0: 2026-11-27; v0.1: 2026-11-24)
 @startuml solid-clases
 title Evidencia SOLID — interfaces de Inventario, Reposición y Flota
 skinparam classAttributeIconSize 0
 hide empty members
+left to right direction
 
 package "Inventario" {
   interface ConsultaExistencias <<puerto de entrada>> {
@@ -63,6 +64,13 @@ package "Inventario" {
   ServicioConsulta --> RepositorioLotes
   AdaptadorRepositorio ..|> RepositorioLotes
   AdaptadorOutbox ..|> PublicadorEventos
+
+  note "D: el dominio depende de puertos;\nla infraestructura implementa." as ND
+  ND .. AdaptadorOutbox
+  note "I: cuatro interfaces pequeñas\nen lugar de una interfaz general." as NI
+  NI .. AjusteStock
+  note "O: PoliticaFIFO se agrega sin modificar\nServicioReservas ni AsignadorLotes." as NO
+  NO .. PoliticaFIFO
 }
 
 package "Reposición y compras" {
@@ -82,6 +90,9 @@ package "Reposición y compras" {
   CalculadoraReposicion --> PoliticaReposicion
   PoliticaPuntoReorden ..|> PoliticaReposicion
   PoliticaEstacional ..|> PoliticaReposicion
+
+  note "S: calcular reposición está separado\nde registrar movimientos (otra capacidad)." as NS
+  NS .. CalculadoraReposicion
 }
 
 package "Flota" {
@@ -98,26 +109,8 @@ package "Flota" {
   AdaptadorTransportistaA ..|> AdaptadorTransportista
   AdaptadorTransportistaB ..|> AdaptadorTransportista
   AdaptadorPlataformaAMR ..|> AdaptadorTransportista
+  note "L: cualquier adaptador sustituye\na otro sin romper ServicioDespacho." as NL
+  NL .. AdaptadorTransportistaB
 }
 
-note top of CalculadoraReposicion
-  S: calcular reposición está separado
-  de registrar movimientos (otra capacidad).
-end note
-note bottom of PoliticaFIFO
-  O: se agrega sin modificar
-  ServicioReservas ni AsignadorLotes.
-end note
-note bottom of AdaptadorTransportistaB
-  L: cualquier adaptador sustituye
-  a otro sin romper ServicioDespacho.
-end note
-note right of AjusteStock
-  I: cuatro interfaces pequeñas
-  en lugar de una interfaz general.
-end note
-note bottom of AdaptadorOutbox
-  D: el dominio depende de puertos;
-  la infraestructura implementa.
-end note
 @enduml

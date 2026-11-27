@@ -2,6 +2,12 @@
 
 Historial del paquete de diseño. Cada versión corresponde a una etiqueta del repositorio ([ADR-009](docs/adr/ADR-009-versionamiento.md)).
 
+## diseno-v1.1 — 2026-11-27 · Sprint 4 (cambio editorial)
+
+- HA-21: informe resumido de 22 páginas (antes 86) con enlaces a cada artefacto del repositorio; se agrega la versión PDF y la fuente `docs/informe/informe.md`.
+- HA-15: diagrama de clases SOLID en disposición vertical para que sea legible en el informe (solid-clases 1.1).
+- La versión completa de 86 páginas sigue disponible en la etiqueta diseno-v1.0.
+
 ## diseno-v1.0 — 2026-11-27 · Sprint 4
 
 - HU-12, HU-13: dashboard con indicadores, alertas, tiempos de actualización, navegación y maquetas de planta interna y externa.

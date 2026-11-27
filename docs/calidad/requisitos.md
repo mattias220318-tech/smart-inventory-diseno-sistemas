@@ -3,10 +3,11 @@
 | Campo | Valor |
 |---|---|
 | Historia | HA-13 |
-| Autor | Mattias Carvajal |
-| Revisor | Sebastián Granja (disponibilidad: Ramsés Díaz) |
-| Versión | 0.1 |
-| Fecha | 2026-11-24 |
+| Rol responsable | Mattias Carvajal |
+| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Revisión | Revisión integral HA-20 |
+| Versión | 1.0 |
+| Fecha | 2026-11-27 |
 | Método | Escenarios de atributo de calidad (ATAM, SEI) |
 
 Cada requisito es un escenario verificable: **fuente → estímulo → entorno → artefacto → respuesta → medida**. Todos los umbrales usan la carga normal definida abajo.
@@ -62,6 +63,7 @@ Cada requisito es un escenario verificable: **fuente → estímulo → entorno �
 | QS-ESC-01 | Flota de AMR | La telemetría sube a 60 mensajes/s | Pico | Gateway y consumidor de telemetría | Se agregan instancias del consumidor sin tocar otras capacidades | Señal de escalado: > 1.000 mensajes pendientes por > 1 min. Retraso de posición en el dashboard p95 < 5 s | Telemetría es el flujo de mayor volumen; por eso Flota es candidata a separarse (HA-04). | HU-11, ADR-001 |
 | QS-ESC-02 | Clientes | Los pedidos suben a 600/h | Temporada alta | Fulfillment e Inventario | Se escalan solo Fulfillment y la ruta de reserva de Inventario | Reserva p95 < 1,2 s; Catálogo y Reposición sin cambios de capacidad | Diciembre triplica pedidos; no se debe escalar todo el sistema. | HU-08, HU-09 |
 | QS-ESC-03 | Usuarios del dashboard | Pasan de 60 a 150 concurrentes | Pico | Proyección de lectura | Se agregan réplicas de la proyección | Carga del dashboard p95 < 2 s; 0 consultas del dashboard llegan a la base de Inventario | CQRS existe para que leer no afecte a escribir (ADR-005). | HU-12, ADR-005 |
+| QS-ESC-04 | Analista | Ejecuta el cálculo de rotación de 12 meses de movimientos | Horario operativo, carga normal | Lakehouse | El cálculo corre solo sobre el Lakehouse | 0 consultas a bases operativas; reserva p95 sigue < 800 ms durante el cálculo; resultado en < 60 s | La analítica no debe frenar la operación (ADR-002). | HU-14, ADR-002 |
 
 ### Consistencia
 
@@ -98,9 +100,16 @@ Cada requisito es un escenario verificable: **fuente → estímulo → entorno �
 ## Lista de verificación
 
 - [x] Carga normal definida y usada en todos los umbrales.
-- [x] 6 atributos con al menos 3 escenarios cada uno (22 en total).
+- [x] 6 atributos con al menos 3 escenarios cada uno (23 en total).
 - [x] Cada escenario con número, unidad, percentil o porcentaje y condición.
 - [x] Cada umbral justificado y vinculado a historias o ADR.
 - [x] Tabla de consistencia.
-- [ ] Ramsés revisa los escenarios de disponibilidad (QS-DIS).
-- [ ] José usa QS-REN-03 y QS-CON-03 como umbrales del dashboard.
+- [x] Escenarios de disponibilidad alineados con ADR-006 y ADR-008.
+- [x] QS-REN-03 y QS-CON-03 usados como umbrales en [dashboard.md](../dashboard/dashboard.md).
+
+## Historial
+
+| Versión | Fecha | Cambio | Historia |
+|---|---|---|---|
+| 0.1 | 2026-11-24 | Primera versión | HA-13 |
+| 1.0 | 2026-11-27 | Encabezado común, nombres alineados con el glosario y el C4 nivel 2 | HA-20 |

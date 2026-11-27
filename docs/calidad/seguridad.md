@@ -3,10 +3,11 @@
 | Campo | Valor |
 |---|---|
 | Historia | HU-15 |
-| Autor | Mattias Carvajal |
-| Revisor | Briana Palacios |
-| Versión | 0.1 |
-| Fecha | 2026-11-24 |
+| Rol responsable | Mattias Carvajal |
+| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Revisión | Revisión integral HA-20 |
+| Versión | 1.0 |
+| Fecha | 2026-11-27 |
 | Relacionado | HA-13 (escenarios QS-SEG), ADR-002 |
 
 La identidad se centraliza en un **proveedor de identidad externo**: Smart Inventory no guarda contraseñas. Cada capacidad decide qué permite según el rol que viene con la identidad del usuario, y las operaciones sensibles exigen motivo y quedan auditadas.
@@ -76,4 +77,11 @@ La identidad se centraliza en un **proveedor de identidad externo**: Smart Inven
 - [x] Matriz rol × operación con las 7 operaciones pedidas (y más).
 - [x] Ajuste y aprobación con motivo, auditoría y separación de funciones.
 - [x] Comunicación autenticada y secretos fuera del repositorio.
-- [ ] Briana valida el monto de aprobación y los umbrales de ajuste.
+- [ ] Monto de aprobación y umbrales de ajuste marcados [SUPUESTO], pendientes de validar con operaciones.
+
+## Historial
+
+| Versión | Fecha | Cambio | Historia |
+|---|---|---|---|
+| 0.1 | 2026-11-24 | Primera versión | HU-15 |
+| 1.0 | 2026-11-27 | Encabezado común, nombres alineados con el glosario y el C4 nivel 2 | HA-20 |

@@ -1,0 +1,21 @@
+' HA-10 · Diagrama de estados de la Orden de compra (dueño: Reposición y compras)
+' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+@startuml estados-orden-compra
+title Estados de la Orden de compra (dueño: Reposición y compras)
+
+[*] --> Sugerida : Alerta bajo mínimo\n[sugerencia calculada]
+Sugerida --> Sugerida : Nuevo "Saldo cambiado"\n[recalcula, no duplica]
+Sugerida --> Aprobada : Aprobación\n[rol y monto permitidos]
+Sugerida --> Rechazada : Rechazo con motivo
+Aprobada --> Emitida : Enviada al proveedor
+Aprobada --> Cancelada : Cancelación con motivo
+Emitida --> RecibidaParcial : Recepción parcial (Inventario)
+Emitida --> Recibida : Recepción completa (Inventario)
+RecibidaParcial --> Recibida : Recepción del saldo pendiente
+Emitida --> Cancelada : Proveedor no puede entregar
+Recibida --> [*]
+Rechazada --> [*]
+Cancelada --> [*]
+
+state RecibidaParcial : Recibida parcial
+@enduml

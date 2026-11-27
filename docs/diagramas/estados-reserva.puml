@@ -1,0 +1,20 @@
+' HA-10 · Diagrama de estados de la Reserva (dueño: Inventario)
+' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+@startuml estados-reserva
+title Estados de la Reserva (dueño: Inventario)
+
+[*] --> Solicitada : Fulfillment solicita reserva
+Solicitada --> Confirmada : Lotes FEFO asignados\n[stock elegible >= cantidad]
+Solicitada --> ConfirmadaParcial : Lotes FEFO asignados\n[0 < stock elegible < cantidad y admite parcial]
+Solicitada --> Rechazada : [sin stock elegible\no no admite parcial]
+ConfirmadaParcial --> Confirmada : Se completa con nuevo stock
+Confirmada --> Consumida : Picking confirmado\n[salida registrada]
+ConfirmadaParcial --> Consumida : Picking confirmado\n[salida registrada]
+Confirmada --> Liberada : Cancelación del pedido\no 24 h sin consumir
+ConfirmadaParcial --> Liberada : Cancelación del pedido\no 24 h sin consumir
+Consumida --> [*]
+Liberada --> [*]
+Rechazada --> [*]
+
+state ConfirmadaParcial : Confirmada parcial
+@enduml

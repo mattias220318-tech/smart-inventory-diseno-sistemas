@@ -1,0 +1,30 @@
+' HA-10 · Diagrama de estados del Pedido (dueño: Fulfillment)
+' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+@startuml estados-pedido
+title Estados del Pedido (dueño: Fulfillment)
+
+[*] --> Creado : Pedido registrado
+Creado --> Reservado : Reserva confirmada\n[stock elegible suficiente]
+Creado --> ReservaParcial : Reserva parcial\n[admite parcial]
+Creado --> EnEsperaDeStock : Reserva rechazada
+EnEsperaDeStock --> Creado : Entra stock\n[se reintenta la reserva]
+ReservaParcial --> Reservado : Se completa la reserva
+ReservaParcial --> EnPreparacion : Coordinador acepta despachar parcial
+Reservado --> EnPreparacion : Tarea de preparación creada
+EnPreparacion --> Preparado : Picking confirmado\n[reserva consumida]
+Preparado --> DespachoSolicitado : Despacho solicitado a Flota
+DespachoSolicitado --> Despachado : "Despacho completado" (Flota)
+Despachado --> Entregado : Entrega confirmada
+Entregado --> [*]
+
+Creado --> Cancelado : Cancelación del cliente
+Reservado --> Cancelado : Cancelación\n[libera la reserva]
+ReservaParcial --> Cancelado : Cancelación\n[libera la reserva]
+EnEsperaDeStock --> Cancelado : Cancelación
+Cancelado --> [*]
+
+state ReservaParcial : Reserva parcial
+state EnEsperaDeStock : En espera de stock
+state EnPreparacion : En preparación
+state DespachoSolicitado : Despacho solicitado
+@enduml

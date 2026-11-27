@@ -3,10 +3,11 @@
 | Campo | Valor |
 |---|---|
 | Historia | HA-14 |
-| Autor | Mattias Carvajal |
-| Revisor | Sebastián Granja |
-| Versión | 0.1 |
-| Fecha | 2026-11-24 |
+| Rol responsable | Mattias Carvajal |
+| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Revisión | Revisión integral HA-20 |
+| Versión | 1.0 |
+| Fecha | 2026-11-27 |
 
 Se justifican **6 patrones** (el mínimo es 4). Cada uno resuelve un problema concreto de Smart Inventory y declara sus costos y límites.
 
@@ -177,5 +178,12 @@ SemiAbierto --> Abierto : llamada de prueba falla
 - [x] 6 patrones (mínimo 4).
 - [x] Cada uno con problema, ubicación (componente y flujo), funcionamiento, beneficios, costos, límites, alternativa descartada y ADR.
 - [x] Cada uno con un diagrama pequeño.
-- [ ] Sebastián verifica que cada patrón aparezca en el C4 (HA-14).
-- [ ] Ramsés confirma que los estados de P4 coinciden con HA-10.
+- [x] Cada patrón ubicado en un componente del C4 (ver [revisión integral](../trazabilidad/revision-integral.md)).
+- [x] Los estados de P4 coinciden con [estados.md](../arquitectura/estados.md).
+
+## Historial
+
+| Versión | Fecha | Cambio | Historia |
+|---|---|---|---|
+| 0.1 | 2026-11-24 | Primera versión | HA-14 |
+| 1.0 | 2026-11-27 | Encabezado común, nombres alineados con el glosario y el C4 nivel 2 | HA-20 |

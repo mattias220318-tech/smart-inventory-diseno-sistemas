@@ -1,5 +1,5 @@
 ' HA-15 · Evidencia SOLID — diagrama de clases de Inventario, Reposición y Flota
-' Autor: Mattias Carvajal (dibujo final: José Rosero) · Revisor: José Rosero · Versión 0.1 · 2026-11-24
+' Rol responsable: Mattias Carvajal · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27 (v0.1: 2026-11-24)
 @startuml solid-clases
 title Evidencia SOLID — interfaces de Inventario, Reposición y Flota
 skinparam classAttributeIconSize 0

@@ -3,13 +3,16 @@
 | Campo | Valor |
 |---|---|
 | Historia | HA-15 |
-| Autor | Mattias Carvajal |
-| Revisor | José Rosero (dibuja la versión final del diagrama y verifica nombres contra el glosario) |
-| Versión | 0.1 |
-| Fecha | 2026-11-24 |
+| Rol responsable | Mattias Carvajal |
+| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Revisión | Revisión integral HA-20 |
+| Versión | 1.0 |
+| Fecha | 2026-11-27 |
 | Diagrama | `docs/diagramas/solid-clases.puml` |
 
 Cada principio se muestra en una clase o interfaz concreta del diagrama, con pseudocódigo corto (ilustrativo, no es implementación), lo que se violaría sin él y el cambio futuro que facilita.
+
+![Diagrama de clases SOLID](../diagramas/solid-clases.svg)
 
 ## Resumen
 
@@ -123,5 +126,12 @@ ServicioReservas.reservar(solicitud):
 - [x] Diagrama de clases con interfaces de Inventario y Reposición (más Flota para L).
 - [x] Los 5 principios con ubicación, pseudocódigo, violación y cambio futuro.
 - [x] Pseudocódigo corto e ilustrativo (sin implementación ni pruebas).
-- [ ] José dibuja la versión final y verifica nombres contra el glosario.
-- [ ] Sebastián confirma que las clases coinciden con el C4 nivel 3.
+- [x] Nombres verificados contra el glosario del README.
+- [x] Las clases coinciden con el C4 nivel 3 de Inventario.
+
+## Historial
+
+| Versión | Fecha | Cambio | Historia |
+|---|---|---|---|
+| 0.1 | 2026-11-24 | Primera versión | HA-15 |
+| 1.0 | 2026-11-27 | Encabezado común, nombres alineados con el glosario y el C4 nivel 2 | HA-20 |

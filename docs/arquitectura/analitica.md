@@ -3,10 +3,11 @@
 | Campo | Valor |
 |---|---|
 | Historia | HU-14 |
-| Autor | Mattias Carvajal |
-| Revisor | José Rosero |
-| Versión | 0.1 |
-| Fecha | 2026-11-24 |
+| Rol responsable | Mattias Carvajal |
+| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Revisión | Revisión integral HA-20 |
+| Versión | 1.0 |
+| Fecha | 2026-11-27 |
 | Relacionado | ADR-005, HA-09, HA-13 |
 
 Analítica conserva el histórico y calcula indicadores y predicciones sobre un **Lakehouse alimentado por el broker**. **Nunca escribe en los servicios operativos**: solo consume hechos de negocio y ofrece resultados de lectura.
@@ -62,4 +63,11 @@ Analítica conserva el histórico y calcula indicadores y predicciones sobre un 
 - [x] Indicadores con fórmula y frecuencia (incluye los 4 pedidos).
 - [x] Ubicación en el C4.
 - [x] Aclaración de que Analítica nunca escribe en los servicios operativos.
-- [ ] José confirma qué indicadores pasan al dashboard (HU-12).
+- [x] Indicadores del dashboard alineados con [dashboard.md](../dashboard/dashboard.md).
+
+## Historial
+
+| Versión | Fecha | Cambio | Historia |
+|---|---|---|---|
+| 0.1 | 2026-11-24 | Primera versión | HU-14 |
+| 1.0 | 2026-11-27 | Encabezado común, nombres alineados con el glosario y el C4 nivel 2 | HA-20 |

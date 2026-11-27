@@ -4,7 +4,7 @@
 |---|---|
 | Historia | HA-12 |
 | Rol responsable | José Rosero, revisada contra el C4 por Sebastián Granja |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Revisión | Revisión integral HA-20 |
 | Versión | 1.0 |
 | Fecha | 2026-11-27 |

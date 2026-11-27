@@ -4,7 +4,9 @@ Historial del paquete de diseño. Cada versión corresponde a una etiqueta del r
 
 ## Rama main (después de diseno-v1.1) — 2026-11-27
 
-- HA-21: presentación final de 21 diapositivas (PowerPoint y PDF) con diagramas, maquetas, autores y notas del orador; guion de presentación 1.1 ajustado a las diapositivas.
+- HA-21: presentación final de 22 diapositivas (PowerPoint y PDF) con diagramas, maquetas, autores y notas del orador; guion de presentación 1.1 ajustado a las diapositivas.
+- HU-12, HU-13: prototipo navegable del diseño en `prototipo/` (un módulo por capacidad, broker en memoria, proyección, fallas simuladas y recorrido automático), publicado con GitHub Pages.
+- Informe actualizado (23 páginas) con el enlace al prototipo; encabezados de autoría unificados.
 
 ## diseno-v1.1 — 2026-11-27 · Sprint 4 (cambio editorial)
 

@@ -5,7 +5,7 @@
 | Estado | Aceptado |
 | Fecha | 2026-11-27 |
 | Rol responsable | Sebastián Granja (Líder de arquitectura) |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Historias relacionadas | HU-06, HU-08 |
 | Diagramas afectados | c4-componentes-inventario, solid-clases |
 

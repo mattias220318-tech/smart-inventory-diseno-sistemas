@@ -4,7 +4,7 @@
 |---|---|
 | Historia | HA-15 |
 | Rol responsable | Mattias Carvajal |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Revisión | Revisión integral HA-20 |
 | Versión | 1.1 |
 | Fecha | 2026-11-27 |

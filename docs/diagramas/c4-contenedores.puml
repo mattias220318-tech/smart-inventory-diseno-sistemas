@@ -1,5 +1,5 @@
 ' HA-07 · C4 nivel 2 — Contenedores
-' Rol responsable: Sebastián Granja · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Rol responsable: Sebastián Granja · Elaborado por: Mattias Carvajal · Versión 1.0 · 2026-11-27
 ' Regla: ninguna flecha de un servicio a la base de otro servicio.
 @startuml c4-contenedores
 !include <C4/C4_Container>

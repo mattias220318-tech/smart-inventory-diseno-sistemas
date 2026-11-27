@@ -2,7 +2,9 @@
 
 **Deber 2 · Diseño de Sistemas · Universidad San Francisco de Quito — Colegio Politécnico**
 
-Smart Inventory es una plataforma de inventario por lote, reposición, fulfillment con FEFO y operación logística (AMR, camiones y muelles), con un dashboard en vivo. Este repositorio contiene el **paquete de diseño**: límites de servicio, propiedad de datos, C4, flujos UML, requisitos de calidad, patrones, SOLID, ADR, gestión de sprints y versionamiento. No contiene implementación: APIs, mensajes, pruebas y CI/CD corresponden a Desarrollo de Software Moderno.
+Smart Inventory es una plataforma de inventario por lote, reposición, fulfillment con FEFO y operación logística (AMR, camiones y muelles), con un dashboard en vivo. Este repositorio contiene el **paquete de diseño**: límites de servicio, propiedad de datos, C4, flujos UML, requisitos de calidad, patrones, SOLID, ADR, gestión de sprints y versionamiento. La implementación real (APIs, mensajes, pruebas y CI/CD) corresponde a Desarrollo de Software Moderno; para ver el diseño funcionando, el repositorio incluye un **prototipo navegable**.
+
+**Prototipo navegable:** https://mattias220318-tech.github.io/smart-inventory-diseno-sistemas/prototipo/ · [código](prototipo/index.html) · [cómo usarlo](prototipo/README.md)
 
 ## Equipo
 
@@ -14,7 +16,7 @@ Smart Inventory es una plataforma de inventario por lote, reposición, fulfillme
 | Mattias Carvajal | Diseño — requisitos de calidad, patrones, SOLID, seguridad, Flujo C, analítica |
 | José Rosero | Diseño — repositorio, propiedad de datos, interacciones, versionamiento, dashboard |
 
-Los roles y el plan se acordaron en equipo. Los artefactos fueron redactados por Mattias Carvajal con asistencia de IA (Claude), siguiendo esos roles; cada archivo indica en su encabezado el rol responsable y quién lo elaboró.
+Los roles y el plan se acordaron en equipo. Los artefactos fueron redactados por Mattias Carvajal, siguiendo esos roles; cada archivo indica en su encabezado el rol responsable y quién lo elaboró.
 
 ## Entregables del enunciado → dónde están
 
@@ -27,7 +29,7 @@ Los roles y el plan se acordaron en equipo. Los artefactos fueron redactados por
 | 5 | Matriz de interacciones | [Matriz de interacciones](docs/interacciones/matriz.md) |
 | 6 | Informe de patrones y SOLID | [Patrones](docs/patrones/informe.md) · [SOLID](docs/patrones/solid.md) |
 | 7 | Política de versionamiento | [ADR-009](docs/adr/ADR-009-versionamiento.md) · [CHANGELOG](CHANGELOG.md) |
-| 8 | Propuesta visual del dashboard | [Dashboard](docs/dashboard/dashboard.md) · [Planta interna](docs/dashboard/planta-interna.png) · [Planta externa](docs/dashboard/planta-externa.png) |
+| 8 | Propuesta visual del dashboard | [Dashboard](docs/dashboard/dashboard.md) · [Planta interna](docs/dashboard/planta-interna.png) · [Planta externa](docs/dashboard/planta-externa.png) · [Prototipo navegable](https://mattias220318-tech.github.io/smart-inventory-diseno-sistemas/prototipo/) |
 | — | Trazabilidad y revisión | [Matriz de trazabilidad](docs/trazabilidad/matriz.md) · [Revisión integral](docs/trazabilidad/revision-integral.md) |
 | — | Informe final y presentación | [Informe (PDF)](docs/informe/Informe_Smart_Inventory.pdf) · [Informe (Word)](docs/informe/Informe_Smart_Inventory.docx) · [Fuente del informe](docs/informe/informe.md) · [Presentación (PowerPoint)](docs/informe/Presentacion_Smart_Inventory.pptx) · [Presentación (PDF)](docs/informe/Presentacion_Smart_Inventory.pdf) · [Guion de presentación](docs/informe/guion-presentacion.md) · [Analítica](docs/arquitectura/analitica.md) |
 

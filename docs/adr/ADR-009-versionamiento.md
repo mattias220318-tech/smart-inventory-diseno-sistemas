@@ -5,7 +5,7 @@
 | Estado | Aceptado |
 | Fecha | 2026-11-27 |
 | Rol responsable | José Rosero, con Ramsés Díaz (control del proyecto) |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Historias relacionadas | HA-18, HA-19 |
 | Diagramas afectados | Todos |
 

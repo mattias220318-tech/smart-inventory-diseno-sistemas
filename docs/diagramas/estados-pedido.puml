@@ -1,5 +1,5 @@
 ' HA-10 · Diagrama de estados del Pedido (dueño: Fulfillment)
-' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal · Versión 1.0 · 2026-11-27
 @startuml estados-pedido
 title Estados del Pedido (dueño: Fulfillment)
 

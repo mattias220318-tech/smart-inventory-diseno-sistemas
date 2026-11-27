@@ -4,7 +4,7 @@
 |---|---|
 | Historia | HA-21 |
 | Rol responsable | Ramsés Díaz (Scrum Master) |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Versión | 1.1 |
 | Fecha | 2026-11-27 |
 
@@ -378,6 +378,12 @@ La usan el supervisor de bodega, los preparadores y el coordinador. Permite deci
 ![Planta externa](../dashboard/planta-externa.png)
 
 La usan el coordinador de despacho y el jefe de patio. Permite decidir a qué muelle enviar cada camión, qué camiones esperan demasiado y qué despachos están en riesgo. La alimentan muelles, citas y telemetría de camiones (Flota) y estados del pedido (Fulfillment).
+
+### Prototipo navegable
+
+Para ver el diseño funcionando hay un prototipo web: [https://mattias220318-tech.github.io/smart-inventory-diseno-sistemas/prototipo/](https://mattias220318-tech.github.io/smart-inventory-diseno-sistemas/prototipo/). Cada capacidad es un módulo con sus propios datos y se comunica por comandos, consultas o hechos en un broker en memoria. Permite recorrer los flujos A, B y C con distintos roles y simular la caída del broker, hechos duplicados y la caída de Flota (Circuit Breaker). Los datos son de ejemplo y no se conecta a servicios reales. Código: [prototipo](../../prototipo/index.html).
+
+![Prototipo navegable](../../prototipo/captura-dashboard.png)
 
 ## 12. Presentación final y contribuciones
 

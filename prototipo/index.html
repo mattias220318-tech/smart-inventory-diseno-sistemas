@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Inventory · Prototipo</title>
+<style>
+:root{
+  --navy:#15324A; --teal:#0F7C8C; --teal-l:#E3F1F3; --amber:#F2A541; --amber-l:#FDF1DD;
+  --red:#D9534F; --red-l:#F9E3E2; --green:#4F8A4B; --green-l:#E5F0E4; --slate:#5E6E7E;
+  --bg:#F4F7F9; --card:#FFFFFF; --line:#DCE4EA; --text:#1B2430;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+header{background:var(--navy);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+header h1{font-family:Cambria,Georgia,serif;font-size:22px;margin:0}
+header .sub{color:#9CC9CF;font-size:13px}
+header label{font-size:13px;color:#cfe3e6}
+header select{font-size:14px;padding:4px 6px;border-radius:6px;border:0}
+.stamp{margin-left:auto;font-size:13px;padding:4px 10px;border-radius:12px;background:#21496a}
+.stamp.warn{background:var(--amber);color:#3a2600;font-weight:bold}
+.notice{background:var(--amber-l);color:#5a3d00;font-size:13px;padding:6px 20px}
+nav{display:flex;gap:4px;padding:10px 20px 0;flex-wrap:wrap}
+nav button{border:0;background:#dfe7ec;color:var(--navy);padding:9px 14px;border-radius:8px 8px 0 0;font-size:14px;cursor:pointer;font-weight:bold}
+nav button.on{background:var(--card);color:var(--teal)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;padding:0 20px 20px}
+main{background:var(--card);border-radius:0 10px 10px 10px;padding:18px;min-height:70vh}
+aside{background:var(--card);border-radius:10px;padding:14px;max-height:calc(100vh - 150px);overflow:auto;position:sticky;top:10px;margin-top:10px}
+h2{font-family:Cambria,Georgia,serif;color:var(--navy);margin:0 0 4px;font-size:21px}
+h3{color:var(--navy);margin:16px 0 8px;font-size:16px}
+.hint{color:var(--slate);font-size:13px;margin:0 0 12px}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi{background:var(--teal-l);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:26px;color:var(--navy);font-family:Cambria,Georgia,serif}
+.kpi span{font-size:13px;color:var(--slate)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#EEF3F6;color:var(--navy);font-size:13px}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:bold;background:#e6ecf0;color:var(--navy)}
+.tag.ok{background:var(--green-l);color:var(--green)} .tag.warn{background:var(--amber-l);color:#8a5a00} .tag.bad{background:var(--red-l);color:var(--red)} .tag.info{background:var(--teal-l);color:var(--teal)}
+form,.box{background:#F7FAFB;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row label{display:flex;flex-direction:column;font-size:12px;color:var(--slate);gap:3px}
+input,select{font-size:14px;padding:5px 7px;border:1px solid #c5d2da;border-radius:6px}
+button.act{background:var(--teal);color:#fff;border:0;border-radius:7px;padding:7px 12px;font-size:14px;cursor:pointer}
+button.act.sec{background:#e3ebef;color:var(--navy)} button.act.warn{background:var(--amber);color:#3a2600} button.act.bad{background:var(--red)}
+button.act:disabled{opacity:.45;cursor:not-allowed}
+.msg{padding:8px 12px;border-radius:8px;margin:8px 0;font-size:14px}
+.msg.ok{background:var(--green-l);color:#2f5a2c} .msg.bad{background:var(--red-l);color:#8b2622} .msg.info{background:var(--teal-l);color:#0b5a65}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.plant{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.loc{border-radius:8px;padding:6px;font-size:12px;background:#eef3f6;min-height:58px}
+.loc b{display:block;color:var(--navy)}
+.loc.soon{background:var(--amber-l)} .loc.has{background:var(--teal-l)}
+.dock{border-radius:8px;padding:8px;text-align:center;font-size:13px;background:var(--green-l)}
+.dock.busy{background:var(--amber-l)}
+.log{font-size:12.5px;list-style:none;padding:0;margin:0}
+.log li{border-bottom:1px solid var(--line);padding:5px 2px}
+.log .o{color:var(--teal);font-weight:bold} .log .t{color:var(--navy);font-weight:bold}
+.log .dup{color:var(--slate);font-style:italic} .log .err{color:var(--red)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.formula{font-family:Consolas,monospace;font-size:13px;background:#eef3f6;padding:6px 8px;border-radius:6px;display:inline-block}
+.steps li{margin-bottom:4px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr} aside{position:static;max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Smart Inventory</h1><div class="sub">Prototipo navegable del diseño · Deber 2 · Diseño de Sistemas</div></div>
+  <label>Rol del usuario<br><select id="role"></select></label>
+  <div id="stamp" class="stamp">Proyección: sin datos</div>
+</header>
+<div class="notice">Prototipo ilustrativo: los datos son de ejemplo y viven en la memoria del navegador. Representa la arquitectura del diseño (capacidades, eventos, proyección); no es el sistema en producción ni se conecta a servicios reales. Al recargar la página, los datos vuelven al inicio.</div>
+<nav id="tabs"></nav>
+<div class="wrap">
+  <main id="view"></main>
+  <aside>
+    <h3 style="margin-top:0">Arquitectura en vivo</h3>
+    <div class="switch"><span>Broker de eventos disponible</span><input type="checkbox" id="swBroker" checked></div>
+    <div class="switch"><span>Broker entrega duplicados</span><input type="checkbox" id="swDup"></div>
+    <div class="switch"><span>Flota disponible</span><input type="checkbox" id="swFlota" checked></div>
+    <div id="archState"></div>
+    <h3>Hechos de negocio (broker)</h3>
+    <ul class="log" id="log"></ul>
+  </aside>
+</div>
+<script>
+"use strict";
+// ======================= utilidades =======================
+const HOY = "2026-11-27";
+let seq = 0;
+const uid = (p) => p + "-" + String(++seq).padStart(4, "0");
+const now = () => Date.now();
+const fmtDate = (d) => d.split("-").reverse().join("/");
+const money = (n) => "USD " + n.toLocaleString("es-EC", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);
+const audit = [];
+function deny(actor, accion, motivo) { audit.unshift({ t: new Date().toLocaleTimeString(), actor, accion, resultado: "Rechazado", motivo }); return { ok: false, msg: motivo }; }
+function allow(actor, accion, detalle) { audit.unshift({ t: new Date().toLocaleTimeString(), actor, accion, resultado: "Permitido", motivo: detalle || "" }); }
+
+// ======================= seguridad (HU-15) =======================
+const ROLES = ["Operador de recepción", "Supervisor de bodega", "Planificador de compras", "Aprobador de compras", "Coordinador de despacho", "Preparador", "Gerente de operaciones"];
+const PERM = {
+  recepcion: ["Operador de recepción", "Supervisor de bodega"],
+  aprobar: ["Planificador de compras", "Aprobador de compras"],
+  pedido: ["Coordinador de despacho"],
+  reservar: ["Coordinador de despacho"],
+  picking: ["Preparador", "Supervisor de bodega"],
+  despacho: ["Coordinador de despacho"],
+};
+const can = (role, op) => PERM[op].includes(role);
+
+// ======================= broker de eventos =======================
+const Broker = {
+  up: true, duplicates: false, subs: [], log: [],
+  subscribe(name, types, fn) { this.subs.push({ name, types, fn }); },
+  publish(evt) {
+    this.log.unshift({ ...evt, kind: "pub" });
+    const copies = this.duplicates ? 2 : 1;
+    for (const s of this.subs) {
+      if (s.types !== "*" && !s.types.includes(evt.type)) continue;
+      for (let i = 0; i < copies; i++) setTimeout(() => s.fn(evt), 300 + Math.random() * 500 + i * 250);
+    }
+  },
+};
+// Consumidor idempotente: ignora hechos ya procesados (ADR-003)
+function idempotent(name, fn) {
+  const seen = new Set();
+  return (evt) => {
+    if (seen.has(evt.id)) { Broker.log.unshift({ id: evt.id, type: evt.type, origin: name, kind: "dup" }); render(); return; }
+    seen.add(evt.id); fn(evt); render();
+  };
+}
+// Outbox por capacidad + relay (ADR-003, ADR-008)
+function makeOutbox(owner) {
+  return {
+    owner, pending: [],
+    add(type, data) { this.pending.push({ id: uid("EV"), type, origin: owner, at: now(), data }); },
+    relay() { if (!Broker.up) return; while (this.pending.length) Broker.publish(this.pending.shift()); },
+  };
+}
+
+// ======================= Catálogo =======================
+const Catalogo = {
+  skus: {
+    "LEC-001": { nombre: "Leche entera 1 L", controlaVencimiento: true },
+    "YOG-002": { nombre: "Yogur natural 500 g", controlaVencimiento: true },
+    "ACE-004": { nombre: "Aceite de girasol 1 L", controlaVencimiento: true },
+    "ARZ-003": { nombre: "Arroz 1 kg", controlaVencimiento: false },
+  },
+  ubicaciones: ["A-01", "A-02", "A-03", "A-04", "B-01", "B-02", "B-03", "B-04"],
+  validar(sku, ubic) {
+    if (!this.skus[sku]) return "El SKU " + sku + " no existe en Catálogo";
+    if (!this.ubicaciones.includes(ubic)) return "La ubicación " + ubic + " no existe en Catálogo";
+    return null;
+  },
+};
+
+// ======================= Inventario (dueño de saldo, lote, movimiento, reserva) =======================
+const Inventario = {
+  outbox: makeOutbox("Inventario"),
+  lotes: [], movimientos: [], reservas: {}, recepciones: {},
+  disponible(sku) { return this.lotes.filter((l) => l.sku === sku && l.vence > HOY).reduce((a, l) => a + l.saldo - l.reservado, 0); },
+  reservadoTotal(sku) { return this.lotes.filter((l) => l.sku === sku).reduce((a, l) => a + l.reservado, 0); },
+  snapshot(sku) {
+    return { sku, disponible: this.disponible(sku), reservado: this.reservadoTotal(sku),
+      lotes: this.lotes.filter((l) => l.sku === sku).map((l) => ({ ...l })) };
+  },
+  saldoCambiado(sku, motivo) { this.outbox.add("Saldo cambiado", { ...this.snapshot(sku), motivo }); },
+  // Flujo A — comando síncrono desde la capa de aplicación
+  registrarRecepcion(r, actor) {
+    if (!can(actor, "recepcion")) return deny(actor, "Registrar recepción", "El rol " + actor + " no puede registrar recepciones");
+    if (this.recepciones[r.id]) return { ok: true, dup: true, msg: "Recepción " + r.id + " ya registrada: se devuelve el resultado anterior y el saldo no cambia (idempotencia)." };
+    const err = Catalogo.validar(r.sku, r.ubic);
+    if (err) return { ok: false, msg: err };
+    if (!(r.cant > 0)) return { ok: false, msg: "La cantidad debe ser mayor que cero" };
+    const controla = Catalogo.skus[r.sku].controlaVencimiento;
+    if (controla && !r.vence) return { ok: false, msg: "Esta categoría controla vencimiento: la fecha es obligatoria" };
+    const vence = r.vence || "2099-12-31";
+    if (vence <= HOY) return { ok: false, msg: "El lote ya está vencido: regístrelo como devolución al proveedor" };
+    // transacción local: movimiento + saldo + eventos en el Outbox
+    let lote = this.lotes.find((l) => l.id === r.lote && l.sku === r.sku && l.ubic === r.ubic);
+    if (!lote) { lote = { id: r.lote, sku: r.sku, ubic: r.ubic, vence, saldo: 0, reservado: 0, recibido: HOY + "T" + String(seq).padStart(4, "0") }; this.lotes.push(lote); }
+    lote.saldo += r.cant;
+    this.movimientos.unshift({ tipo: "Entrada", sku: r.sku, lote: r.lote, ubic: r.ubic, cant: r.cant, actor });
+    this.recepciones[r.id] = true;
+    this.outbox.add("Recepción registrada", { recepcion: r.id, sku: r.sku, lote: r.lote, cant: r.cant });
+    this.saldoCambiado(r.sku, "recepción");
+    allow(actor, "Registrar recepción", r.cant + " u de " + r.sku);
+    return { ok: true, msg: "Recepción " + r.id + " registrada: +" + r.cant + " u en el lote " + r.lote + ". Movimiento, saldo y evento se guardaron en una sola transacción." };
+  },
+  // Flujo C — reserva síncrona con FEFO (ADR-004, ADR-007)
+  reservar(s) {
+    const elegibles = this.lotes
+      .filter((l) => l.sku === s.sku && l.vence > HOY && l.vence > s.entrega && l.saldo - l.reservado > 0)
+      .sort((a, b) => (a.vence < b.vence ? -1 : a.vence > b.vence ? 1 : a.recibido < b.recibido ? -1 : 1));
+    const excluidos = this.lotes.filter((l) => l.sku === s.sku && l.saldo - l.reservado > 0 && !(l.vence > s.entrega)).map((l) => l.id + " (vence " + fmtDate(l.vence) + ")");
+    const total = elegibles.reduce((a, l) => a + l.saldo - l.reservado, 0);
+    if (total === 0 || (total < s.cant && !s.parcial)) {
+      const r = { id: uid("RES"), pedido: s.pedido, sku: s.sku, estado: "Rechazada", asign: [], faltante: s.cant, excluidos };
+      this.reservas[r.id] = r; this.outbox.add("Reserva rechazada", { reserva: r.id, pedido: s.pedido }); return r;
+    }
+    let falta = s.cant; const asign = [];
+    for (const l of elegibles) {
+      if (falta <= 0) break;
+      const q = Math.min(falta, l.saldo - l.reservado);
+      l.reservado += q; falta -= q; asign.push({ lote: l.id, ubic: l.ubic, vence: l.vence, cant: q });
+    }
+    const r = { id: uid("RES"), pedido: s.pedido, sku: s.sku, estado: falta > 0 ? "Confirmada parcial" : "Confirmada", asign, faltante: Math.max(falta, 0), excluidos };
+    this.reservas[r.id] = r;
+    this.outbox.add("Stock reservado", { reserva: r.id, pedido: s.pedido, sku: s.sku, cant: s.cant - r.faltante });
+    this.saldoCambiado(s.sku, "reserva");
+    return r;
+  },
+  consumir(resId) {
+    const r = this.reservas[resId];
+    if (!r || !r.estado.startsWith("Confirmada")) return { ok: false, msg: "La reserva no está confirmada" };
+    for (const a of r.asign) {
+      const l = this.lotes.find((x) => x.id === a.lote && x.ubic === a.ubic && x.sku === r.sku);
+      l.saldo -= a.cant; l.reservado -= a.cant;
+      this.movimientos.unshift({ tipo: "Salida", sku: r.sku, lote: a.lote, ubic: a.ubic, cant: a.cant, actor: "Fulfillment" });
+    }
+    r.estado = "Consumida";
+    this.outbox.add("Salida registrada", { reserva: r.id, sku: r.sku });
+    this.saldoCambiado(r.sku, "salida");
+    return { ok: true };
+  },
+};
+
+// ======================= Reposición y compras =======================
+const Reposicion = {
+  outbox: makeOutbox("Reposición"),
+  config: {
+    "LEC-001": { minimo: 100, seguridad: 30, demanda: 10, entrega: 5, proveedor: "Lácteos Andinos", precio: 0.9 },
+    "YOG-002": { minimo: 40, seguridad: 10, demanda: 4, entrega: 3, proveedor: "Lácteos Andinos", precio: 1.6 },
+    "ACE-004": { minimo: 80, seguridad: 20, demanda: 8, entrega: 7, proveedor: "Oleaginosas del Sur", precio: 24.5 },
+    "ARZ-003": { minimo: 60, seguridad: 20, demanda: 6, entrega: 4, proveedor: "Molinos Sierra", precio: 1.1 },
+  },
+  alertas: {}, sugerencias: {}, ordenes: [],
+  enTransito(sku) { return this.ordenes.filter((o) => o.sku === sku && o.estado === "Aprobada").reduce((a, o) => a + o.cant, 0); },
+  calcular(sku, disponible) {
+    const c = this.config[sku], tr = this.enTransito(sku);
+    const cant = Math.max(0, c.demanda * c.entrega + c.seguridad + c.minimo - disponible - tr);
+    return { cant, tr, texto: c.demanda + " × " + c.entrega + " + " + c.seguridad + " + " + c.minimo + " − " + disponible + " − " + tr + " = " + cant };
+  },
+  // consumidor de "Saldo cambiado" (Flujo B)
+  alCambiarSaldo(evt) {
+    const { sku, disponible } = evt.data; const c = this.config[sku]; if (!c) return;
+    const bajo = disponible + this.enTransito(sku) < c.minimo;
+    if (bajo) {
+      const nueva = !this.alertas[sku];
+      this.alertas[sku] = { sku, disponible, minimo: c.minimo, abierta: true };
+      const calc = this.calcular(sku, disponible);
+      const prev = this.sugerencias[sku];
+      if (prev && prev.estado === "Pendiente") Object.assign(prev, { cant: calc.cant, formula: calc.texto, monto: calc.cant * c.precio, disponible });
+      else this.sugerencias[sku] = { id: uid("SUG"), sku, cant: calc.cant, formula: calc.texto, monto: calc.cant * c.precio, proveedor: c.proveedor, estado: "Pendiente", disponible };
+      if (nueva) this.outbox.add("Alerta bajo mínimo", { sku, disponible, minimo: c.minimo });
+      this.outbox.add("Sugerencia creada", { ...this.sugerencias[sku] });
+    } else if (this.alertas[sku]) {
+      delete this.alertas[sku];
+      const s = this.sugerencias[sku]; if (s && s.estado === "Pendiente") s.estado = "Cerrada (stock repuesto)";
+      this.outbox.add("Alerta cerrada", { sku });
+    }
+  },
+  alRecibir(evt) {
+    const o = this.ordenes.find((x) => x.sku === evt.data.sku && x.estado === "Aprobada");
+    if (o) { o.estado = "Recibida"; this.outbox.add("Orden de compra recibida", { orden: o.id }); }
+  },
+  aprobar(sku, actor) {
+    const s = this.sugerencias[sku];
+    if (!s || s.estado !== "Pendiente") return { ok: false, msg: "No hay sugerencia pendiente" };
+    if (!can(actor, "aprobar")) return deny(actor, "Aprobar orden de compra", "El rol " + actor + " no puede aprobar compras");
+    // R-B7: recalcular con la fuente autorizada (consulta síncrona a Inventario), no con el dashboard
+    const real = Inventario.disponible(sku); const calc = this.calcular(sku, real); const monto = calc.cant * this.config[sku].precio;
+    if (actor === "Planificador de compras" && monto > 2000) return deny(actor, "Aprobar " + s.id, "El planificador aprueba hasta USD 2.000; este monto (" + money(monto) + ") requiere al Aprobador de compras");
+    if (calc.cant === 0) { s.estado = "Cerrada (stock repuesto)"; return { ok: true, msg: "Al recalcular con el saldo real ya no hace falta comprar." }; }
+    s.estado = "Aprobada";
+    const o = { id: uid("OC"), sku, cant: calc.cant, monto, proveedor: s.proveedor, estado: "Aprobada", aprobadoPor: actor };
+    this.ordenes.unshift(o);
+    this.outbox.add("Orden de compra creada", { ...o });
+    allow(actor, "Aprobar " + s.id, money(monto));
+    const nota = real !== s.disponible ? " Se recalculó con el saldo real de Inventario (" + real + " u; el dashboard mostraba " + s.disponible + ")." : "";
+    return { ok: true, msg: "Orden " + o.id + " creada por " + calc.cant + " u (" + money(monto) + ")." + nota };
+  },
+  rechazar(sku, actor, motivo) {
+    const s = this.sugerencias[sku];
+    if (!can(actor, "aprobar")) return deny(actor, "Rechazar sugerencia", "El rol " + actor + " no puede decidir compras");
+    if (!motivo) return { ok: false, msg: "Para rechazar se debe escribir un motivo" };
+    s.estado = "Rechazada: " + motivo; this.outbox.add("Sugerencia rechazada", { sku, motivo }); allow(actor, "Rechazar " + s.id, motivo);
+    return { ok: true, msg: "Sugerencia rechazada; la alerta sigue abierta." };
+  },
+};
+
+// ======================= Circuit Breaker (ADR-006) =======================
+const Breaker = {
+  state: "Cerrado", fails: 0, openedAt: 0, umbral: 5, espera: 10000,
+  allow() {
+    if (this.state === "Abierto" && now() - this.openedAt > this.espera) this.state = "Semiabierto";
+    return this.state !== "Abierto";
+  },
+  ok() { this.fails = 0; this.state = "Cerrado"; },
+  fail() { this.fails++; if (this.state === "Semiabierto" || this.fails >= this.umbral) { this.state = "Abierto"; this.openedAt = now(); } },
+};
+
+// ======================= Flota y operación =======================
+const Flota = {
+  outbox: makeOutbox("Flota"), up: true,
+  amr: [{ id: "AMR-1", libre: true }, { id: "AMR-2", libre: true }, { id: "AMR-3", libre: true }],
+  muelles: [{ id: "Muelle 1", ocupado: null }, { id: "Muelle 2", ocupado: null }, { id: "Muelle 3", ocupado: "TR-118" }, { id: "Muelle 4", ocupado: null }],
+  despachos: {},
+  solicitar(sol) { // comando síncrono
+    if (!this.up) throw new Error("Flota no responde");
+    if (this.despachos[sol.id]) return this.despachos[sol.id]; // idempotente: misma solicitud, mismo despacho
+    const amr = this.amr.find((a) => a.libre), muelle = this.muelles.find((m) => !m.ocupado);
+    const d = { id: sol.id, pedido: sol.pedido, amr: amr ? amr.id : null, muelle: muelle ? muelle.id : null, estado: amr && muelle ? "Asignado" : "En espera de recurso" };
+    if (amr) amr.libre = false; if (muelle) muelle.ocupado = sol.pedido;
+    this.despachos[sol.id] = d;
+    this.outbox.add(d.estado === "Asignado" ? "Despacho asignado" : "Despacho en espera", { ...d });
+    if (d.estado === "Asignado") {
+      setTimeout(() => { d.estado = "En ruta al muelle"; this.outbox.add("Progreso de despacho", { ...d }); render(); }, 3000);
+      setTimeout(() => {
+        d.estado = "Completado"; this.amr.find((a) => a.id === d.amr).libre = true; this.muelles.find((m) => m.id === d.muelle).ocupado = null;
+        this.outbox.add("Despacho completado", { ...d }); render();
+      }, 6500);
+    }
+    return d;
+  },
+};
+
+// ======================= Pedidos y fulfillment =======================
+const Fulfillment = {
+  outbox: makeOutbox("Fulfillment"), pedidos: [],
+  set(p, estado) { p.estado = estado; this.outbox.add("Pedido " + estado.toLowerCase(), { pedido: p.id, estado, sku: p.sku, cant: p.cant }); },
+  crear(d, actor) {
+    if (!can(actor, "pedido")) return deny(actor, "Crear pedido", "El rol " + actor + " no puede crear pedidos");
+    const p = { id: uid("PED"), sku: d.sku, cant: d.cant, entrega: d.entrega, parcial: d.parcial, estado: "Creado", reserva: null, solicitud: null, intentos: 0 };
+    this.pedidos.unshift(p); this.set(p, "Creado"); return { ok: true, msg: "Pedido " + p.id + " creado." };
+  },
+  reservar(id, actor) {
+    const p = this.pedidos.find((x) => x.id === id);
+    if (!can(actor, "reservar")) return deny(actor, "Reservar " + id, "El rol " + actor + " no puede reservar stock");
+    const r = Inventario.reservar({ pedido: p.id, sku: p.sku, cant: p.cant, entrega: p.entrega, parcial: p.parcial });
+    p.reserva = r.id;
+    if (r.estado === "Rechazada") { this.set(p, "En espera de stock"); return { ok: false, msg: "Inventario rechazó la reserva: no hay stock elegible suficiente" + (r.excluidos.length ? " (excluidos por vencer antes de la entrega: " + r.excluidos.join(", ") + ")" : "") + "." }; }
+    this.set(p, r.estado === "Confirmada" ? "En preparación" : "Reserva parcial");
+    return { ok: true, msg: "Reserva " + r.id + " " + r.estado.toLowerCase() + ": " + r.asign.map((a) => a.cant + " u del lote " + a.lote + " (vence " + fmtDate(a.vence) + ")").join(" + ") + (r.faltante ? ". Faltan " + r.faltante + " u." : ".") + (r.excluidos.length ? " Excluidos por vencer antes de la entrega: " + r.excluidos.join(", ") + "." : "") };
+  },
+  aceptarParcial(id, actor) {
+    if (!can(actor, "reservar")) return deny(actor, "Aceptar parcial " + id, "Solo el coordinador de despacho decide despachar parcial");
+    const p = this.pedidos.find((x) => x.id === id); this.set(p, "En preparación"); return { ok: true, msg: "Se despachará parcial." };
+  },
+  picking(id, actor) {
+    if (!can(actor, "picking")) return deny(actor, "Confirmar picking " + id, "El rol " + actor + " no confirma preparaciones");
+    const p = this.pedidos.find((x) => x.id === id);
+    const r = Inventario.consumir(p.reserva); if (!r.ok) return r;
+    this.set(p, "Preparado"); return { ok: true, msg: "Picking confirmado: Inventario registró la salida y consumió la reserva." };
+  },
+  despachar(id, actor) {
+    if (!can(actor, "despacho")) return deny(actor, "Solicitar despacho " + id, "El rol " + actor + " no solicita despachos");
+    const p = this.pedidos.find((x) => x.id === id);
+    p.solicitud = p.solicitud || uid("DSP");
+    this.set(p, "Despacho solicitado");
+    return this.intentar(p);
+  },
+  intentar(p) {
+    if (!Breaker.allow()) return { ok: false, msg: "Circuito abierto: no se llama a Flota por ahora. El pedido queda en Despacho solicitado y se reintentará solo." };
+    try {
+      p.intentos++;
+      const d = Flota.solicitar({ id: p.solicitud, pedido: p.id }); Breaker.ok(); p.aceptado = true;
+      return { ok: true, msg: "Flota aceptó la solicitud " + p.solicitud + ": " + (d.amr ? d.amr + " y " + d.muelle : "en espera de recurso") + "." };
+    } catch (e) {
+      Breaker.fail(); return { ok: false, msg: "Flota no respondió (intento " + p.intentos + "). El pedido no se pierde: queda en Despacho solicitado y se reintenta con la misma solicitud." };
+    }
+  },
+  reintentos() { for (const p of this.pedidos) if (p.estado === "Despacho solicitado" && !p.aceptado) this.intentar(p); },
+  alCompletar(evt) {
+    const p = this.pedidos.find((x) => x.id === evt.data.pedido);
+    if (p && p.estado !== "Despachado") this.set(p, "Despachado");
+  },
+};
+
+// ======================= Proyección de lectura (CQRS, ADR-005) =======================
+const Proyeccion = {
+  stock: {}, alertas: {}, sugerencias: {}, ordenes: {}, pedidos: {}, despachos: {}, last: 0,
+  aplicar(evt) {
+    const d = evt.data;
+    switch (evt.type) {
+      case "Saldo cambiado": this.stock[d.sku] = d; break;
+      case "Alerta bajo mínimo": this.alertas[d.sku] = d; break;
+      case "Alerta cerrada": delete this.alertas[d.sku]; break;
+      case "Sugerencia creada": this.sugerencias[d.sku] = d; break;
+      case "Orden de compra creada": this.ordenes[d.id] = d; if (this.sugerencias[d.sku]) this.sugerencias[d.sku].estado = "Aprobada"; break;
+      case "Orden de compra recibida": if (this.ordenes[d.orden]) this.ordenes[d.orden].estado = "Recibida"; break;
+      case "Sugerencia rechazada": if (this.sugerencias[d.sku]) this.sugerencias[d.sku].estado = "Rechazada"; break;
+      case "Despacho asignado": case "Progreso de despacho": case "Despacho completado": case "Despacho en espera": this.despachos[d.id] = d; break;
+      default: if (evt.type.startsWith("Pedido ")) this.pedidos[d.pedido] = d;
+    }
+    this.last = now();
+  },
+};
+
+// ======================= suscripciones =======================
+Broker.subscribe("Proyección", "*", idempotent("Proyección", (e) => Proyeccion.aplicar(e)));
+Broker.subscribe("Reposición", ["Saldo cambiado"], idempotent("Reposición", (e) => Reposicion.alCambiarSaldo(e)));
+Broker.subscribe("Reposición ", ["Recepción registrada"], idempotent("Reposición", (e) => Reposicion.alRecibir(e)));
+Broker.subscribe("Fulfillment", ["Despacho completado"], idempotent("Fulfillment", (e) => Fulfillment.alCompletar(e)));
+const OUTBOXES = [Inventario.outbox, Reposicion.outbox, Fulfillment.outbox, Flota.outbox];
+setInterval(() => { OUTBOXES.forEach((o) => o.relay()); render(); }, 700);
+setInterval(() => { Fulfillment.reintentos(); }, 2500);
+setInterval(() => renderStamp(), 1000);
+
+// ======================= datos iniciales (ejemplo del informe) =======================
+function seed() {
+  const lots = [
+    ["L-C", "LEC-001", "A-01", "2027-01-12", 15], ["L-A", "LEC-001", "A-02", "2027-02-10", 20],
+    ["L-B", "LEC-001", "A-03", "2027-03-25", 50], ["L-D", "LEC-001", "A-04", "2027-04-30", 35],
+    ["Y-1", "YOG-002", "B-01", "2026-12-08", 30], ["Y-2", "YOG-002", "B-01", "2027-01-20", 40],
+    ["AC-1", "ACE-004", "B-02", "2027-09-30", 85], ["AR-1", "ARZ-003", "B-03", "2099-12-31", 140],
+  ];
+  lots.forEach(([id, sku, ubic, vence, q], i) => Inventario.lotes.push({ id, sku, ubic, vence, saldo: q, reservado: 0, recibido: "2026-11-" + String(10 + i).padStart(2, "0") }));
+  Object.keys(Catalogo.skus).forEach((s) => Inventario.saldoCambiado(s, "carga inicial"));
+}
+
+// ======================= interfaz =======================
+const state = { tab: "dash", role: "Coordinador de despacho", msgs: {} };
+const TABS = [["dash", "Dashboard"], ["a", "Flujo A · Recepción"], ["b", "Flujo B · Reposición"], ["c", "Flujo C · Pedidos y FEFO"], ["guia", "Recorrido guiado"], ["audit", "Auditoría"]];
+const $ = (id) => document.getElementById(id);
+function say(key, r) { state.msgs[key] = r; render(); }
+function msg(key) { const r = state.msgs[key]; if (!r) return ""; return '<div class="msg ' + (r.ok ? (r.dup ? "info" : "ok") : "bad") + '">' + esc(r.msg) + "</div>"; }
+const tagFor = (e) => /Despachado|Aprobada|Confirmada$|Recibida|Completado|Consumida/.test(e) ? "ok" : /espera|parcial|Pendiente|solicitado|Reserva parcial/i.test(e) ? "warn" : /Rechaz|Abierto/.test(e) ? "bad" : "info";
+
+function renderStamp() {
+  const el = $("stamp"); if (!Proyeccion.last) { el.textContent = "Proyección: sin datos"; return; }
+  const s = Math.round((now() - Proyeccion.last) / 1000);
+  const pend = OUTBOXES.reduce((a, o) => a + o.pending.length, 0);
+  const stale = s > 15 && pend > 0;
+  el.className = "stamp" + (stale ? " warn" : "");
+  el.textContent = stale ? "Datos con " + s + " s de antigüedad" : "Datos actualizados hace " + s + " s";
+}
+
+function viewDash() {
+  const P = Proyeccion; const skus = Object.keys(P.stock);
+  const disp = skus.reduce((a, s) => a + P.stock[s].disponible, 0), res = skus.reduce((a, s) => a + P.stock[s].reservado, 0);
+  const lotes = skus.flatMap((s) => P.stock[s].lotes);
+  const porVencer = lotes.filter((l) => l.saldo > 0 && days(HOY, l.vence) <= 30 && l.vence > HOY);
+  const activos = Object.values(P.pedidos).filter((p) => p.estado !== "Despachado").length;
+  let h = '<h2>Dashboard</h2><p class="hint">Todo lo que ves aquí viene de la <b>proyección de lectura</b>, que se arma con los hechos del broker. El dashboard no es dueño de ningún dato: cada acción se envía a la capacidad dueña.</p>';
+  h += '<div class="grid kpis">' +
+    '<div class="kpi"><b>' + disp + '</b><span>unidades disponibles</span></div>' +
+    '<div class="kpi"><b>' + res + '</b><span>unidades reservadas</span></div>' +
+    '<div class="kpi"><b>' + Object.keys(P.alertas).length + '</b><span>SKU bajo mínimo</span></div>' +
+    '<div class="kpi"><b>' + porVencer.length + '</b><span>lotes por vencer (30 días)</span></div>' +
+    '<div class="kpi"><b>' + activos + '</b><span>pedidos activos</span></div></div>';
+  h += "<h3>Alertas</h3>";
+  const al = Object.values(P.alertas).map((a) => '<div class="msg bad">SKU ' + a.sku + " bajo mínimo: disponible " + a.disponible + ", mínimo " + a.minimo + '. <a href="#" onclick="go(\'b\');return false">Ver sugerencia →</a></div>');
+  porVencer.forEach((l) => al.push('<div class="msg info">Lote ' + l.id + " (" + l.sku + ") vence el " + fmtDate(l.vence) + ": priorizar su salida.</div>"));
+  h += al.join("") || '<p class="hint">Sin alertas.</p>';
+  h += '<div class="grid two"><div><h3>Planta interna</h3><div class="plant">' + Catalogo.ubicaciones.map((u) => {
+    const ls = lotes.filter((l) => l.ubic === u && l.saldo > 0);
+    const soon = ls.some((l) => days(HOY, l.vence) <= 60);
+    return '<div class="loc ' + (ls.length ? (soon ? "soon" : "has") : "") + '"><b>' + u + "</b>" + ls.map((l) => l.id + ": " + (l.saldo - l.reservado) + " u").join("<br>") + "</div>";
+  }).join("") + '</div><p class="hint" style="margin-top:6px">Color ámbar: lote que vence en menos de 60 días.</p></div>';
+  h += '<div><h3>Planta externa</h3><div class="grid" style="grid-template-columns:repeat(4,1fr)">' + Flota.muelles.map((m) => '<div class="dock ' + (m.ocupado ? "busy" : "") + '"><b>' + m.id + "</b><br>" + (m.ocupado ? "Ocupado · " + m.ocupado : "Libre") + "</div>").join("") +
+    '</div><p class="hint" style="margin-top:6px">AMR: ' + Flota.amr.map((a) => a.id + (a.libre ? " libre" : " en tarea")).join(" · ") + "</p></div></div>";
+  h += "<h3>Flujo de pedidos</h3>";
+  const ps = Object.values(P.pedidos);
+  h += ps.length ? "<table><tr><th>Pedido</th><th>SKU</th><th>Cantidad</th><th>Estado (según proyección)</th></tr>" + ps.map((p) => "<tr><td>" + p.pedido + "</td><td>" + p.sku + "</td><td>" + p.cant + '</td><td><span class="tag ' + tagFor(p.estado) + '">' + esc(p.estado) + "</span></td></tr>").join("") + "</table>" : '<p class="hint">Aún no hay pedidos.</p>';
+  h += "<h3>Stock por lote</h3><table><tr><th>SKU</th><th>Lote</th><th>Ubicación</th><th>Vence</th><th>Saldo</th><th>Reservado</th></tr>" +
+    lotes.filter((l) => l.saldo > 0).sort((a, b) => (a.sku + a.vence < b.sku + b.vence ? -1 : 1)).map((l) => "<tr><td>" + l.sku + "</td><td>" + l.id + "</td><td>" + l.ubic + "</td><td>" + (l.vence.startsWith("2099") ? "—" : fmtDate(l.vence)) + "</td><td>" + l.saldo + "</td><td>" + l.reservado + "</td></tr>").join("") + "</table>";
+  return h;
+}
+
+function viewA() {
+  let h = '<h2>Flujo A · Recepción y actualización de existencias</h2><p class="hint">Comando síncrono a Inventario. Inventario valida con Catálogo y guarda movimiento, saldo y evento en el Outbox en una sola transacción. Roles permitidos: operador de recepción y supervisor de bodega.</p>';
+  h += '<form onsubmit="doRecepcion(event)"><div class="row">' +
+    '<label>ID de recepción<input id="rId" value="' + (state.lastRec || uid("REC")) + '" size="10"></label>' +
+    '<label>SKU<select id="rSku">' + Object.keys(Catalogo.skus).map((s) => "<option>" + s + "</option>").join("") + '<option>XYZ-999</option></select></label>' +
+    '<label>Lote<input id="rLote" value="L-E" size="6"></label>' +
+    '<label>Cantidad<input id="rCant" type="number" value="100" style="width:80px"></label>' +
+    '<label>Ubicación<select id="rUbic">' + Catalogo.ubicaciones.map((u) => "<option>" + u + "</option>").join("") + '</select></label>' +
+    '<label>Vencimiento<input id="rVence" type="date" value="2027-05-20"></label>' +
+    '<button class="act">Registrar recepción</button></div></form>';
+  h += '<div class="row"><button class="act sec" onclick="reenviar()">Reenviar la misma recepción</button><button class="act sec" onclick="nuevaRec()">Nuevo ID de recepción</button></div>';
+  h += msg("a");
+  h += '<div class="box"><b>Prueba los caminos alternos:</b><ul class="steps"><li>SKU <code>XYZ-999</code>: se rechaza porque no existe en Catálogo.</li><li>Vencimiento anterior al 27/11/2026: se rechaza el lote vencido.</li><li>"Reenviar la misma recepción": el saldo no cambia (idempotencia).</li><li>Apaga el broker: la recepción se registra igual y el evento espera en el Outbox; el dashboard se atrasa y avisa.</li><li>Cambia el rol a "Preparador": no tiene permiso y queda en la auditoría.</li></ul></div>';
+  h += "<h3>Últimos movimientos (Inventario)</h3><table><tr><th>Tipo</th><th>SKU</th><th>Lote</th><th>Ubicación</th><th>Cantidad</th><th>Actor</th></tr>" + Inventario.movimientos.slice(0, 8).map((m) => "<tr><td>" + m.tipo + "</td><td>" + m.sku + "</td><td>" + m.lote + "</td><td>" + m.ubic + "</td><td>" + m.cant + "</td><td>" + esc(m.actor) + "</td></tr>").join("") + "</table>";
+  return h;
+}
+
+function viewB() {
+  let h = '<h2>Flujo B · Riesgo de agotamiento y reposición</h2><p class="hint">Reposición consume el hecho "Saldo cambiado", detecta el bajo mínimo (disponible + en tránsito &lt; mínimo) y calcula la sugerencia. Para aprobar vuelve a consultar el saldo real en Inventario. El planificador aprueba hasta USD 2.000; por encima, el aprobador de compras.</p>';
+  h += msg("b");
+  const sug = Object.values(Reposicion.sugerencias);
+  h += sug.length ? "<table><tr><th>SKU</th><th>Cantidad sugerida</th><th>Fórmula</th><th>Monto</th><th>Proveedor</th><th>Estado</th><th></th></tr>" + sug.map((s) =>
+    "<tr><td>" + s.sku + "</td><td>" + s.cant + ' u</td><td><span class="formula">' + s.formula + "</span><br><small>demanda × entrega + seguridad + mínimo − disponible − en tránsito</small></td><td>" + money(s.monto) + "</td><td>" + s.proveedor + '</td><td><span class="tag ' + tagFor(s.estado) + '">' + esc(s.estado) + "</span></td><td>" +
+    (s.estado === "Pendiente" ? '<button class="act" onclick="aprobar(\'' + s.sku + '\')">Aprobar</button> <button class="act sec" onclick="rechazar(\'' + s.sku + '\')">Rechazar</button>' : "") + "</td></tr>").join("") + "</table>"
+    : '<p class="hint">No hay sugerencias. Reserva leche en el Flujo C (pedido de 30 u) para bajar el saldo de LEC-001 de 120 a 90, bajo su mínimo de 100.</p>';
+  h += "<h3>Parámetros por SKU (datos de Reposición)</h3><table><tr><th>SKU</th><th>Mínimo</th><th>Stock de seguridad</th><th>Demanda diaria</th><th>Tiempo de entrega</th><th>Precio</th><th>En tránsito</th></tr>" +
+    Object.entries(Reposicion.config).map(([k, c]) => "<tr><td>" + k + "</td><td>" + c.minimo + "</td><td>" + c.seguridad + "</td><td>" + c.demanda + "</td><td>" + c.entrega + " días</td><td>" + money(c.precio) + "</td><td>" + Reposicion.enTransito(k) + "</td></tr>").join("") + "</table>";
+  h += "<h3>Órdenes de compra</h3>" + (Reposicion.ordenes.length ? "<table><tr><th>Orden</th><th>SKU</th><th>Cantidad</th><th>Monto</th><th>Aprobada por</th><th>Estado</th></tr>" + Reposicion.ordenes.map((o) => "<tr><td>" + o.id + "</td><td>" + o.sku + "</td><td>" + o.cant + "</td><td>" + money(o.monto) + "</td><td>" + esc(o.aprobadoPor) + '</td><td><span class="tag ' + tagFor(o.estado) + '">' + o.estado + "</span></td></tr>").join("") + "</table>" : '<p class="hint">Sin órdenes todavía.</p>');
+  h += '<div class="box"><b>Para probar el límite de USD 2.000:</b> crea un pedido de 30 u de <code>ACE-004</code> y resérvalo. El aceite queda bajo su mínimo y la sugerencia supera USD 2.000: el planificador no puede aprobarla, el aprobador de compras sí.</div>';
+  return h;
+}
+
+function viewC() {
+  let h = '<h2>Flujo C · Reserva FEFO y despacho</h2><p class="hint">Fulfillment pide la reserva a Inventario (síncrona). Inventario elige los lotes no vencidos que vencen después de la entrega, ordenados por vencimiento (FEFO). El despacho a Flota pasa por un Circuit Breaker.</p>';
+  h += '<form onsubmit="crearPedido(event)"><div class="row">' +
+    '<label>SKU<select id="pSku">' + Object.keys(Catalogo.skus).map((s) => "<option>" + s + "</option>").join("") + "</select></label>" +
+    '<label>Cantidad<input id="pCant" type="number" value="30" style="width:80px"></label>' +
+    '<label>Fecha de entrega<input id="pEnt" type="date" value="2027-01-15"></label>' +
+    '<label>Admite parcial<select id="pPar"><option value="1">Sí</option><option value="0">No</option></select></label>' +
+    '<button class="act">Crear pedido</button></div></form>';
+  h += msg("c");
+  h += Fulfillment.pedidos.length ? "<table><tr><th>Pedido</th><th>SKU</th><th>Cant.</th><th>Entrega</th><th>Estado (Fulfillment)</th><th>Lotes asignados</th><th>Acción</th></tr>" + Fulfillment.pedidos.map((p) => {
+    const r = p.reserva ? Inventario.reservas[p.reserva] : null;
+    const lot = r ? r.asign.map((a) => a.cant + " u · " + a.lote + " · " + a.ubic).join("<br>") : "—";
+    let act = "";
+    if (p.estado === "Creado" || p.estado === "En espera de stock") act = '<button class="act" onclick="reservar(\'' + p.id + '\')">Reservar</button>';
+    else if (p.estado === "Reserva parcial") act = '<button class="act warn" onclick="parcial(\'' + p.id + '\')">Despachar parcial</button>';
+    else if (p.estado === "En preparación") act = '<button class="act" onclick="picking(\'' + p.id + '\')">Confirmar picking</button>';
+    else if (p.estado === "Preparado") act = '<button class="act" onclick="despachar(\'' + p.id + '\')">Solicitar despacho</button>';
+    else if (p.estado === "Despacho solicitado") { const d = Flota.despachos[p.solicitud]; act = d ? "Flota: " + d.estado : "Reintentando…"; }
+    return "<tr><td>" + p.id + "</td><td>" + p.sku + "</td><td>" + p.cant + "</td><td>" + fmtDate(p.entrega) + '</td><td><span class="tag ' + tagFor(p.estado) + '">' + esc(p.estado) + "</span></td><td>" + lot + "</td><td>" + act + "</td></tr>";
+  }).join("") + "</table>" : '<p class="hint">Crea el pedido de ejemplo: 30 u de LEC-001 con entrega el 15/01/2027.</p>';
+  h += "<h3>Lotes de " + esc(state.cSku || "LEC-001") + " en Inventario (orden FEFO)</h3><table><tr><th>Lote</th><th>Ubicación</th><th>Vence</th><th>Saldo</th><th>Reservado</th><th>Disponible</th></tr>" +
+    Inventario.lotes.filter((l) => l.sku === (state.cSku || "LEC-001")).sort((a, b) => (a.vence < b.vence ? -1 : 1)).map((l) => "<tr><td>" + l.id + "</td><td>" + l.ubic + "</td><td>" + (l.vence.startsWith("2099") ? "—" : fmtDate(l.vence)) + "</td><td>" + l.saldo + "</td><td>" + l.reservado + "</td><td>" + (l.saldo - l.reservado) + "</td></tr>").join("") + "</table>";
+  h += '<div class="box"><b>Qué observar:</b><ul class="steps"><li>El lote L-C vence el 12/01, antes de la entrega del 15/01: se excluye.</li><li>Se toman 20 u de L-A (vence 10/02) y se completan 10 de L-B (vence 25/03).</li><li>Apaga Flota y solicita el despacho: tras 5 fallos el circuito se abre; el pedido espera en "Despacho solicitado". Al encender Flota se reintenta solo, con la misma solicitud y sin duplicar.</li><li>El estado "Despachado" lo pone Fulfillment al recibir el hecho "Despacho completado" de Flota.</li></ul></div>';
+  return h;
+}
+
+function viewGuia() {
+  return '<h2>Recorrido guiado (presentación)</h2><p class="hint">Sigue estos pasos para mostrar el flujo vertical recepción → stock → alerta → reposición, más la reserva FEFO y el despacho. También puedes reproducirlo solo.</p>' +
+    '<p><button class="act" onclick="demo()"' + (state.demo ? " disabled" : "") + '>' + (state.demo ? "Reproduciendo: " + esc(state.demo) : "Reproducir recorrido automático") + '</button></p><ol class="steps">' +
+    "<li>Rol <b>Coordinador de despacho</b> → Flujo C: crea el pedido de 30 u de LEC-001 con entrega el 15/01/2027 y pulsa <b>Reservar</b>. Mira qué lotes asigna FEFO.</li>" +
+    "<li>Observa el panel derecho: Inventario publica \"Stock reservado\" y \"Saldo cambiado\"; la proyección y Reposición los consumen.</li>" +
+    "<li>Dashboard: aparece la alerta \"LEC-001 bajo mínimo\" (disponible 90 &lt; mínimo 100).</li>" +
+    "<li>Rol <b>Planificador de compras</b> → Flujo B: la sugerencia es 10 × 5 + 30 + 100 − 90 − 0 = 90 u. Apruébala: se crea la orden de compra.</li>" +
+    "<li>Rol <b>Operador de recepción</b> → Flujo A: registra 90 u de LEC-001 (lote L-E). La orden pasa a Recibida y la alerta se cierra.</li>" +
+    "<li>Rol <b>Preparador</b> → Flujo C: confirma el picking. Rol <b>Coordinador</b>: solicita el despacho y mira a Flota asignar AMR y muelle hasta \"Despachado\".</li>" +
+    "<li>Fallas: apaga el broker y registra otra recepción (el dashboard se atrasa y avisa a los 15 s; al encenderlo, el Outbox publica todo). Activa duplicados: los consumidores los ignoran.</li></ol>" +
+    '<div class="box"><b>Correspondencia con el diseño:</b> cada objeto del código es una capacidad del C4 nivel 2 (Catálogo, Inventario, Reposición, Fulfillment, Flota, proyección de lectura y broker). Ninguna capacidad modifica los datos de otra: se comunican por comandos y consultas síncronos o por hechos en el broker.</div>';
+}
+
+function viewAudit() {
+  return '<h2>Auditoría de operaciones sensibles</h2><p class="hint">Cada intento permitido o rechazado queda registrado con actor, acción y motivo (QS-SEG-01 a 03).</p>' +
+    (audit.length ? "<table><tr><th>Hora</th><th>Rol</th><th>Acción</th><th>Resultado</th><th>Detalle</th></tr>" + audit.map((a) => "<tr><td>" + a.t + "</td><td>" + esc(a.actor) + "</td><td>" + esc(a.accion) + '</td><td><span class="tag ' + (a.resultado === "Permitido" ? "ok" : "bad") + '">' + a.resultado + "</span></td><td>" + esc(a.motivo) + "</td></tr>").join("") + "</table>" : '<p class="hint">Sin registros todavía.</p>');
+}
+
+function renderAside() {
+  const pend = OUTBOXES.map((o) => o.owner + ": " + o.pending.length).join(" · ");
+  $("archState").innerHTML = '<p class="hint" style="margin:8px 0 0">Outbox pendientes → ' + pend + '</p><p class="hint" style="margin:4px 0 0">Circuit Breaker Fulfillment → Flota: <span class="tag ' + (Breaker.state === "Cerrado" ? "ok" : Breaker.state === "Abierto" ? "bad" : "warn") + '">' + Breaker.state + "</span> (fallos seguidos: " + Breaker.fails + ")</p>";
+  $("log").innerHTML = Broker.log.slice(0, 60).map((e) => e.kind === "dup" ? '<li class="dup">' + e.origin + " ignoró un duplicado de " + e.type + " (" + e.id + ")</li>" : '<li><span class="o">' + e.origin + '</span> → <span class="t">' + e.type + "</span> <small>" + e.id + "</small></li>").join("");
+}
+
+function render() {
+  if (document.activeElement && document.activeElement.closest && document.activeElement.closest("form") && state.tab !== "dash") { renderAside(); renderStamp(); return; }
+  $("tabs").innerHTML = TABS.map(([k, n]) => '<button class="' + (state.tab === k ? "on" : "") + '" onclick="go(\'' + k + '\')">' + n + "</button>").join("");
+  const keep = {};
+  if (state.rendered === state.tab) document.querySelectorAll("main input, main select").forEach((el) => { if (el.id) keep[el.id] = el.value; });
+  $("view").innerHTML = { dash: viewDash, a: viewA, b: viewB, c: viewC, guia: viewGuia, audit: viewAudit }[state.tab]();
+  for (const k in keep) { const el = $(k); if (el && k !== "rId") el.value = keep[k]; }
+  state.rendered = state.tab;
+  renderAside(); renderStamp();
+}
+function go(t) { state.tab = t; render(); }
+
+// ---- acciones (capa de aplicación: dirige cada acción a su capacidad dueña) ----
+function doRecepcion(e) {
+  e.preventDefault();
+  const r = { id: $("rId").value.trim(), sku: $("rSku").value, lote: $("rLote").value.trim(), cant: Number($("rCant").value), ubic: $("rUbic").value, vence: $("rVence").value };
+  state.lastRec = r.id; document.activeElement.blur(); say("a", Inventario.registrarRecepcion(r, state.role));
+}
+function reenviar() { const id = $("rId").value.trim(); say("a", Inventario.registrarRecepcion({ id, sku: $("rSku").value, lote: $("rLote").value.trim(), cant: Number($("rCant").value), ubic: $("rUbic").value, vence: $("rVence").value }, state.role)); }
+function nuevaRec() { state.lastRec = uid("REC"); state.msgs.a = null; render(); }
+function crearPedido(e) {
+  e.preventDefault(); state.cSku = $("pSku").value; document.activeElement.blur();
+  say("c", Fulfillment.crear({ sku: $("pSku").value, cant: Number($("pCant").value), entrega: $("pEnt").value, parcial: $("pPar").value === "1" }, state.role));
+}
+function reservar(id) { say("c", Fulfillment.reservar(id, state.role)); }
+function parcial(id) { say("c", Fulfillment.aceptarParcial(id, state.role)); }
+function picking(id) { say("c", Fulfillment.picking(id, state.role)); }
+function despachar(id) { say("c", Fulfillment.despachar(id, state.role)); }
+function aprobar(sku) { say("b", Reposicion.aprobar(sku, state.role)); }
+function rechazar(sku) { const m = prompt("Motivo del rechazo (obligatorio):") || ""; say("b", Reposicion.rechazar(sku, state.role, m.trim())); }
+
+// recorrido automático: ejecuta el flujo vertical paso a paso, cambiando de rol y de pestaña
+async function demo(fast) {
+  const w = (ms) => new Promise((r) => setTimeout(r, fast ? ms / 2 : ms));
+  const step = async (txt, role, tab, fn, ms = 2600) => {
+    state.demo = txt; state.role = role; $("role").value = role; state.tab = tab;
+    const r = fn && fn(); if (r && r.key) say(r.key, r.res); else render(); await w(ms);
+  };
+  let id;
+  await step("1/7 crear pedido de 30 u de LEC-001", "Coordinador de despacho", "c", () => ({ key: "c", res: Fulfillment.crear({ sku: "LEC-001", cant: 30, entrega: "2027-01-15", parcial: true }, "Coordinador de despacho") }));
+  id = Fulfillment.pedidos[0].id; state.cSku = "LEC-001";
+  await step("2/7 reservar con FEFO", "Coordinador de despacho", "c", () => ({ key: "c", res: Fulfillment.reservar(id, "Coordinador de despacho") }), 3500);
+  await step("3/7 alerta bajo mínimo en el dashboard", "Coordinador de despacho", "dash", null, 3000);
+  await step("4/7 aprobar la sugerencia de reposición", "Planificador de compras", "b", () => ({ key: "b", res: Reposicion.aprobar("LEC-001", "Planificador de compras") }), 3200);
+  await step("5/7 registrar la recepción de la compra", "Operador de recepción", "a", () => ({ key: "a", res: Inventario.registrarRecepcion({ id: uid("REC"), sku: "LEC-001", lote: "L-E", cant: 90, ubic: "A-04", vence: "2027-05-20" }, "Operador de recepción") }), 3200);
+  await step("6/7 confirmar el picking", "Preparador", "c", () => ({ key: "c", res: Fulfillment.picking(id, "Preparador") }));
+  await step("7/7 solicitar el despacho a Flota", "Coordinador de despacho", "c", () => ({ key: "c", res: Fulfillment.despachar(id, "Coordinador de despacho") }), 7500);
+  state.demo = null; state.tab = "dash"; render();
+}
+
+$("role").innerHTML = ROLES.map((r) => "<option" + (r === state.role ? " selected" : "") + ">" + r + "</option>").join("");
+$("role").onchange = (e) => { state.role = e.target.value; render(); };
+$("swBroker").onchange = (e) => { Broker.up = e.target.checked; render(); };
+$("swDup").onchange = (e) => { Broker.duplicates = e.target.checked; render(); };
+$("swFlota").onchange = (e) => { Flota.up = e.target.checked; render(); };
+seed(); render();
+if (/[?&]demo=1/.test(location.search)) setTimeout(() => demo(/[?&]rapido=1/.test(location.search)), 800);
+</script>
+</body>
+</html>

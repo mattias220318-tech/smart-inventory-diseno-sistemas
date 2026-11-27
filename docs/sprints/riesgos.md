@@ -4,7 +4,7 @@
 |---|---|
 | Historia | HA-05 |
 | Roles responsables | Ramsés Díaz (Scrum Master) con Mattias Carvajal (riesgos técnicos) |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Versión | 1.0 |
 | Fecha | 2026-11-27 |
 

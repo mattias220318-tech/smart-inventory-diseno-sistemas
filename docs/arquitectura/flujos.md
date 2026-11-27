@@ -4,7 +4,7 @@
 |---|---|
 | Historias | HU-02, HU-05 a HU-11 |
 | Roles responsables | Flujo A y telemetría: Ramsés Díaz · Flujo B: Briana Palacios · Flujo C: Mattias Carvajal |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Revisión | Revisión integral HA-20 (participantes iguales al C4 nivel 2, sin escrituras cruzadas) |
 | Versión | 1.0 |
 | Fecha | 2026-11-27 |

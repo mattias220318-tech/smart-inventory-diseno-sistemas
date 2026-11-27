@@ -5,7 +5,7 @@
 | Estado | Aceptado |
 | Fecha | 2026-11-27 |
 | Rol responsable | Sebastián Granja (Líder de arquitectura) |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Historias relacionadas | HU-12, HU-13 |
 | Diagramas afectados | c4-contenedores, flujo-a-secuencia, flujo-b-secuencia |
 

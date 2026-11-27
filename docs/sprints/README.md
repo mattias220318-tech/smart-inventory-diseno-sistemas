@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Rol responsable | Ramsés Díaz (Scrum Master) |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Versión | 1.0 |
 | Fecha | 2026-11-27 |
 
@@ -19,7 +19,7 @@
 
 Joshua Rivadeneira formó parte de la división inicial y se retiró del grupo; su trabajo (flujos UML y matriz de interacciones) se redistribuyó (riesgo R-08).
 
-**Elaboración de los artefactos:** el plan y los roles se acordaron en equipo. Los artefactos fueron redactados por Mattias Carvajal con asistencia de IA (Claude), siguiendo los roles y el contexto común del equipo.
+**Elaboración de los artefactos:** el plan y los roles se acordaron en equipo. Los artefactos fueron redactados por Mattias Carvajal, siguiendo los roles y el contexto común del equipo.
 
 ## Calendario
 

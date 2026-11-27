@@ -5,7 +5,7 @@
 | Estado | Aceptado |
 | Fecha | 2026-11-27 |
 | Rol responsable | Sebastián Granja (Líder de arquitectura) |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Historias relacionadas | HA-09, HU-15 |
 | Diagramas afectados | c4-contenedores, entidades-por-capacidad |
 

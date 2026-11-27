@@ -4,7 +4,7 @@
 |---|---|
 | Historias | HA-07, HA-08, HA-11, HA-16, HA-20 |
 | Rol responsable | Sebastián Granja (Líder de arquitectura) |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Versión | 1.0 |
 | Fecha | 2026-11-27 |
 

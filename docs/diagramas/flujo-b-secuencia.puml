@@ -1,5 +1,5 @@
 ' HU-05, HU-06, HU-07 · Flujo B — Riesgo de agotamiento y reposición (secuencia)
-' Rol responsable: Briana Palacios · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Rol responsable: Briana Palacios · Elaborado por: Mattias Carvajal · Versión 1.0 · 2026-11-27
 ' Convención: flecha llena (->) = interacción síncrona; flecha abierta (->>) = hecho de negocio asíncrono.
 @startuml flujo-b-secuencia
 title Flujo B — Riesgo de agotamiento y reposición (secuencia)

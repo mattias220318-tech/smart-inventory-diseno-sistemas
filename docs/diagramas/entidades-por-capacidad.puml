@@ -1,5 +1,5 @@
 ' HA-09 · Entidades por capacidad (sin detalle de columnas)
-' Rol responsable: José Rosero · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Rol responsable: José Rosero · Elaborado por: Mattias Carvajal · Versión 1.0 · 2026-11-27
 ' Línea continua = relación dentro de la capacidad. Línea punteada = referencia por identificador entre capacidades.
 @startuml entidades-por-capacidad
 title Entidades por capacidad (relaciones entre capacidades solo por identificador)

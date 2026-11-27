@@ -1,5 +1,5 @@
 ' HA-10 · Diagrama de estados de la Orden de compra (dueño: Reposición y compras)
-' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal · Versión 1.0 · 2026-11-27
 @startuml estados-orden-compra
 title Estados de la Orden de compra (dueño: Reposición y compras)
 

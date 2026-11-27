@@ -1,5 +1,5 @@
 ' HU-02 · Flujo A — Recepción y actualización de existencias (actividad)
-' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal · Versión 1.0 · 2026-11-27
 @startuml flujo-a-actividad
 title Flujo A — Recepción y actualización de existencias (actividad con carriles)
 

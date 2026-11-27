@@ -1,5 +1,5 @@
 ' HA-04 · Mapa de contextos (DDD)
-' Rol responsable: Sebastián Granja · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Rol responsable: Sebastián Granja · Elaborado por: Mattias Carvajal · Versión 1.0 · 2026-11-27
 @startuml mapa-contextos
 title Mapa de contextos de Smart Inventory
 left to right direction

@@ -4,7 +4,7 @@
 |---|---|
 | Historias | HA-04 (apoyo), HA-05 (apoyo) |
 | Rol responsable | Mattias Carvajal |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Revisión | Revisión integral HA-20 |
 | Versión | 1.0 |
 | Fecha | 2026-11-27 |

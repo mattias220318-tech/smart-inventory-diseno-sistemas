@@ -1,5 +1,5 @@
 ' HU-02 · Flujo A — Recepción y actualización de existencias (secuencia)
-' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal · Versión 1.0 · 2026-11-27
 ' Convención: flecha llena (->) = interacción síncrona; flecha abierta (->>) = hecho de negocio asíncrono.
 @startuml flujo-a-secuencia
 title Flujo A — Recepción y actualización de existencias (secuencia)

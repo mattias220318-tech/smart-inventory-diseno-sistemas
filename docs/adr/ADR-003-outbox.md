@@ -5,7 +5,7 @@
 | Estado | Aceptado |
 | Fecha | 2026-11-27 |
 | Rol responsable | Sebastián Granja (Líder de arquitectura) |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Historias relacionadas | HU-02, HU-05, HU-12, HU-14 |
 | Diagramas afectados | flujo-a-secuencia, c4-componentes-inventario, c4-componentes-fulfillment |
 

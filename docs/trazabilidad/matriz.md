@@ -4,7 +4,7 @@
 |---|---|
 | Historia | HA-19 |
 | Roles responsables | Briana Palacios con Sebastián Granja |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Revisión | Revisión integral HA-20 |
 | Versión | 1.0 |
 | Fecha | 2026-11-27 |

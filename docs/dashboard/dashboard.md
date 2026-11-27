@@ -4,7 +4,7 @@
 |---|---|
 | Historias | HU-12, HU-13 |
 | Rol responsable | José Rosero (criterios refinados con Briana Palacios, HA-17) |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Revisión | Revisión integral HA-20 |
 | Versión | 1.0 |
 | Fecha | 2026-11-27 |

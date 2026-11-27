@@ -1,5 +1,5 @@
 ' HU-11 · Telemetría de flota (secuencia)
-' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal · Versión 1.0 · 2026-11-27
 ' Convención: flecha llena (->) = interacción síncrona; flecha abierta (->>) = hecho asíncrono.
 @startuml telemetria-secuencia
 title HU-11 — Telemetría de AMR y camiones (secuencia)

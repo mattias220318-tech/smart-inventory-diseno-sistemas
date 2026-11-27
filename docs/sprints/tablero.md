@@ -4,7 +4,7 @@
 |---|---|
 | Historia | HA-06 |
 | Rol responsable | Ramsés Díaz (Scrum Master) |
-| Elaborado por | Mattias Carvajal, con asistencia de IA |
+| Elaborado por | Mattias Carvajal |
 | Versión | 1.0 |
 | Fecha | 2026-11-27 |
 

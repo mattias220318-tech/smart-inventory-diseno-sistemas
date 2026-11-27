@@ -1,5 +1,5 @@
 ' HA-12 · Interacciones numeradas entre componentes
-' Rol responsable: José Rosero · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Rol responsable: José Rosero · Elaborado por: Mattias Carvajal · Versión 1.0 · 2026-11-27
 ' Línea continua = síncrona (comando o consulta). Línea punteada = hecho asíncrono.
 @startuml interacciones-componentes
 title Interacciones entre componentes (números = IDs de la matriz)

@@ -1,0 +1,57 @@
+' HU-05, HU-06, HU-07 · Flujo B — Riesgo de agotamiento y reposición (actividad)
+' Rol responsable: Briana Palacios · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+@startuml flujo-b-actividad
+title Flujo B — Riesgo de agotamiento y reposición (actividad con carriles)
+
+|Inventario|
+start
+:Registra una salida, ajuste o reserva\nque cambia el disponible del SKU;
+:Publica "Saldo cambiado"\n(vía Outbox, asíncrono);
+
+|Reposición y compras|
+:Recibe "Saldo cambiado";
+if (¿Hecho ya procesado?) then (sí)
+  :Lo ignora (idempotencia);
+  stop
+endif
+if (¿Disponible + en tránsito < mínimo?) then (no)
+  :Cierra la alerta si estaba abierta;
+  stop
+endif
+if (¿Ya hay alerta abierta para el SKU?) then (sí)
+  :Actualiza la alerta y recalcula\nla sugerencia existente;
+else (no)
+  :Crea alerta "bajo mínimo";
+  :Calcula sugerencia\n(demanda, tiempo de entrega,\nstock de seguridad, mínimo);
+endif
+if (¿El SKU tiene proveedor activo?) then (no)
+  :Marca la sugerencia "sin proveedor";\npublica "Sugerencia sin proveedor";
+  stop
+endif
+:Publica "Sugerencia de reposición creada";
+
+|Planificador / Aprobador|
+:Revisa la sugerencia desde el dashboard;
+if (¿Aprueba?) then (no)
+  :Rechaza con motivo;
+  |Reposición y compras|
+  :Sugerencia = Rechazada;\npublica "Sugerencia rechazada";
+  stop
+else (sí)
+  |Reposición y compras|
+  if (¿Monto dentro del límite de quien aprueba\ny no es su propia sugerencia > USD 2.000?) then (no)
+    :Bloquea la aprobación;\npide un aprobador de compras;
+    |Planificador / Aprobador|
+    :El aprobador de compras decide;
+    |Reposición y compras|
+  else (sí)
+  endif
+  :Recalcula con el saldo autorizado;
+  :Crea la orden de compra\n(transacción local);
+  :Publica "Orden de compra creada";
+endif
+
+|Dashboard (proyección)|
+:Muestra el estado de la alerta, la sugerencia\ny la orden, con enlace al detalle;
+stop
+@enduml

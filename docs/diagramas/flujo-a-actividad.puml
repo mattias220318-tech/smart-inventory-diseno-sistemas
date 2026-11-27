@@ -1,0 +1,52 @@
+' HU-02 · Flujo A — Recepción y actualización de existencias (actividad)
+' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+@startuml flujo-a-actividad
+title Flujo A — Recepción y actualización de existencias (actividad con carriles)
+
+|Operador de recepción|
+start
+:Registra producto, lote, cantidad,\nubicación y vencimiento;
+
+|Inventario|
+if (¿La recepción ya fue registrada?\n(mismo identificador)) then (sí)
+  :Devuelve el resultado anterior\nsin cambiar el saldo (idempotencia);
+  stop
+endif
+:Pide a Catálogo validar SKU y ubicación;
+
+|Catálogo|
+:Confirma si el SKU y la ubicación existen\ny si la categoría controla vencimiento;
+
+|Inventario|
+if (¿SKU y ubicación válidos?) then (no)
+  :Rechaza con el motivo;
+  |Operador de recepción|
+  :Corrige o escala al supervisor;
+  stop
+endif
+if (¿Lote ya vencido?) then (sí)
+  :Rechaza y sugiere devolución al proveedor;
+  stop
+endif
+if (¿Ubicación con espacio?) then (no)
+  :Rechaza y propone otra ubicación de la zona;
+  |Operador de recepción|
+  :Elige otra ubicación;
+  |Inventario|
+endif
+:En UNA transacción local:\nmovimiento de entrada + saldo por lote\n+ evento "Recepción registrada" en Outbox;
+:Confirma la recepción al operador;
+:El relay publica "Recepción registrada"\ny "Saldo cambiado";
+
+fork
+  |Proyección de lectura|
+  :Actualiza stock por ubicación y lote\ny los indicadores del dashboard;
+fork again
+  |Lakehouse|
+  :Guarda el hecho para el histórico;
+fork again
+  |Reposición y compras|
+  :Evalúa si el SKU sale de "bajo mínimo"\n(continúa en el Flujo B);
+end fork
+stop
+@enduml

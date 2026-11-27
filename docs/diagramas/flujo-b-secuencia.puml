@@ -1,0 +1,59 @@
+' HU-05, HU-06, HU-07 · Flujo B — Riesgo de agotamiento y reposición (secuencia)
+' Rol responsable: Briana Palacios · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Convención: flecha llena (->) = interacción síncrona; flecha abierta (->>) = hecho de negocio asíncrono.
+@startuml flujo-b-secuencia
+title Flujo B — Riesgo de agotamiento y reposición (secuencia)
+autonumber
+
+actor "Planificador de compras" as plan
+participant "Aplicación web del dashboard" as web
+participant "Capa de aplicación (BFF)" as bff
+participant "Inventario" as inv
+queue "Broker de eventos" as broker
+participant "Reposición y compras" as rep
+database "Base Reposición" as dbrep
+participant "Proyección de lectura" as proy
+
+inv ->> broker : Saldo cambiado (SKU, disponible)
+broker ->> rep : Saldo cambiado
+rep -> rep : ¿Hecho ya procesado? (idempotencia)
+
+alt Disponible + en tránsito < mínimo
+  group Transacción local de Reposición
+    rep -> dbrep : Crear o actualizar alerta "bajo mínimo"\ny calcular sugerencia
+  end
+  rep ->> broker : Alerta bajo mínimo / Sugerencia creada
+  broker ->> proy : Actualizar alertas y sugerencias
+else Sobre el mínimo
+  rep -> dbrep : Cerrar alerta abierta (si existe)
+  rep ->> broker : Alerta cerrada
+end
+
+plan -> web : Abrir alerta del SKU
+web -> bff : Consultar detalle de la sugerencia
+bff -> proy : Leer alerta y sugerencia
+proy --> bff : Detalle (con antigüedad del dato)
+bff --> web : Mostrar sugerencia
+
+plan -> web : Aprobar o rechazar sugerencia
+web -> bff : Decisión sobre la sugerencia
+bff -> rep : Registrar decisión (usuario, rol)
+rep -> rep : Verificar rol y límite de monto
+
+alt Aprobación permitida
+  rep -> inv : Consultar disponible autorizado del SKU
+  inv --> rep : Disponible actual
+  group Transacción local de Reposición
+    rep -> dbrep : Sugerencia = Aprobada;\ncrear orden de compra
+  end
+  rep --> bff : Orden de compra creada
+  rep ->> broker : Orden de compra creada
+  broker ->> proy : Actualizar estado de compras
+else Supera el límite o es su propia sugerencia > USD 2.000
+  rep --> bff : Requiere aprobador de compras
+else Rechazo
+  rep -> dbrep : Sugerencia = Rechazada (con motivo)
+  rep ->> broker : Sugerencia rechazada
+end
+bff --> web : Mostrar resultado y enlace al detalle
+@enduml

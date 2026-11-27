@@ -1,0 +1,53 @@
+' HU-02 · Flujo A — Recepción y actualización de existencias (secuencia)
+' Rol responsable: Ramsés Díaz · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Convención: flecha llena (->) = interacción síncrona; flecha abierta (->>) = hecho de negocio asíncrono.
+@startuml flujo-a-secuencia
+title Flujo A — Recepción y actualización de existencias (secuencia)
+autonumber
+
+actor "Operador de recepción" as op
+participant "Aplicación web del dashboard" as web
+participant "Capa de aplicación (BFF)" as bff
+participant "Inventario" as inv
+participant "Catálogo" as cat
+database "Base Inventario" as dbinv
+participant "Relay del Outbox" as relay
+queue "Broker de eventos" as broker
+participant "Proyección de lectura" as proy
+participant "Lakehouse" as lake
+participant "Reposición y compras" as rep
+
+op -> web : Registrar recepción (SKU, lote, cantidad,\nubicación, vencimiento)
+web -> bff : Registrar recepción
+bff -> inv : Registrar recepción (identificador de recepción)
+
+opt Recepción ya registrada (mismo identificador)
+  inv --> bff : Resultado anterior, sin cambios
+  note over inv : El flujo termina aquí;\nel saldo no se duplica.
+end
+
+inv -> cat : Validar SKU y ubicación
+cat --> inv : Válidos; la categoría controla vencimiento
+
+alt SKU o ubicación inválidos, o lote vencido
+  inv --> bff : Recepción rechazada (motivo)
+  bff --> web : Mostrar motivo al operador
+else Recepción válida
+  group Transacción local de Inventario
+    inv -> dbinv : Guardar movimiento de entrada
+    inv -> dbinv : Actualizar saldo por ubicación y lote
+    inv -> dbinv : Guardar "Recepción registrada" en Outbox
+  end
+  inv --> bff : Recepción registrada
+  bff --> web : Confirmar al operador
+  relay -> dbinv : Leer eventos pendientes
+  relay ->> broker : Recepción registrada / Saldo cambiado
+  broker ->> proy : Actualizar stock e indicadores
+  broker ->> lake : Guardar en el histórico
+  broker ->> rep : Saldo cambiado (Flujo B)
+end
+
+opt Broker caído
+  relay -> relay : Los eventos quedan en el Outbox;\nse publican al recuperarse (ADR-008)
+end
+@enduml

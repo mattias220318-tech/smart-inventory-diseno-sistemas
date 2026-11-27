@@ -1,0 +1,44 @@
+' HA-07 · C4 nivel 1 — Contexto
+' Rol responsable: Sebastián Granja · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+@startuml c4-contexto
+!include <C4/C4_Context>
+
+LAYOUT_TOP_DOWN()
+title C4 nivel 1 — Contexto de Smart Inventory
+
+Person(recepcion, "Operador de recepción", "Registra lo que llega")
+Person(preparador, "Preparador", "Hace el picking")
+Person(supervisor, "Supervisor de bodega", "Transferencias y ajustes")
+Person(planificador, "Planificador de compras", "Revisa alertas y sugerencias")
+Person(aprobador, "Aprobador de compras", "Autoriza órdenes de compra")
+Person(coordinador, "Coordinador de despacho", "Pedidos, muelles y vehículos")
+Person(gerente, "Gerente de operaciones", "Indicadores, solo lectura")
+Person(analista, "Analista", "Histórico y tendencias")
+Person(admin, "Administrador", "Catálogo, usuarios y roles")
+
+System(si, "Smart Inventory", "Inventario por lote, reposición, fulfillment con FEFO, flota y dashboard")
+
+System_Ext(idp, "Proveedor de identidad", "Autenticación centralizada")
+System_Ext(erp, "ERP", "Contabilidad y maestros corporativos")
+System_Ext(proveedores, "Proveedores", "Reciben órdenes de compra")
+System_Ext(transportistas, "Transportistas", "Camiones y entregas externas")
+System_Ext(amr, "Plataforma AMR", "Robots móviles de la bodega")
+
+Rel(recepcion, si, "Registra recepciones")
+Rel(preparador, si, "Confirma tareas de preparación")
+Rel(supervisor, si, "Consulta stock, transfiere y ajusta")
+Rel(planificador, si, "Revisa alertas y sugerencias")
+Rel(aprobador, si, "Aprueba o rechaza compras")
+Rel(coordinador, si, "Gestiona pedidos y despachos")
+Rel(gerente, si, "Consulta indicadores")
+Rel(analista, si, "Consulta analítica")
+Rel(admin, si, "Administra catálogo y roles")
+
+Rel(si, idp, "Verifica identidad y roles")
+Rel(si, erp, "Intercambia maestros y órdenes (capa anticorrupción)")
+Rel(si, proveedores, "Envía órdenes de compra")
+Rel(si, transportistas, "Solicita recogidas y recibe posición")
+Rel(si, amr, "Asigna tareas y recibe telemetría")
+
+SHOW_LEGEND()
+@enduml

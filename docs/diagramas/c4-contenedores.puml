@@ -1,0 +1,75 @@
+' HA-07 · C4 nivel 2 — Contenedores
+' Rol responsable: Sebastián Granja · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+' Regla: ninguna flecha de un servicio a la base de otro servicio.
+@startuml c4-contenedores
+!include <C4/C4_Container>
+
+LAYOUT_TOP_DOWN()
+title C4 nivel 2 — Contenedores de Smart Inventory
+
+Person(usuarios, "Usuarios de bodega, compras y despacho", "Según su rol")
+System_Ext(idp, "Proveedor de identidad", "Autenticación")
+System_Ext(amr, "Plataforma AMR", "Robots")
+System_Ext(transportistas, "Transportistas", "Camiones")
+System_Ext(erp, "ERP", "Maestros corporativos")
+
+System_Boundary(si, "Smart Inventory") {
+  Container(web, "Aplicación web del dashboard", "Aplicación web", "Indicadores, alertas, plantas y acciones")
+  Container(bff, "Capa de aplicación (BFF)", "Backend for Frontend", "Coordina consultas y envía cada acción a su dueño")
+
+  Container(catalogo, "Catálogo", "Módulo / servicio", "SKU, categorías, bodegas, zonas y ubicaciones")
+  Container(inventario, "Inventario", "Módulo / servicio", "Saldos por lote, movimientos, reservas y FEFO")
+  Container(reposicion, "Reposición y compras", "Módulo / servicio", "Mínimos, alertas, sugerencias y órdenes de compra")
+  Container(fulfillment, "Fulfillment", "Módulo / servicio", "Pedidos, preparación y solicitud de despacho")
+  Container(flota, "Flota", "Servicio separado (candidato)", "AMR, camiones, muelles, rutas")
+  Container(gateway, "Gateway de telemetría", "Ingesta de alta frecuencia", "Normaliza reportes de AMR y camiones")
+
+  ContainerDb(dbCat, "Base Catálogo", "PostgreSQL, esquema propio")
+  ContainerDb(dbInv, "Base Inventario", "PostgreSQL, esquema propio", "Incluye la tabla Outbox")
+  ContainerDb(dbRep, "Base Reposición", "PostgreSQL, esquema propio")
+  ContainerDb(dbFul, "Base Fulfillment", "PostgreSQL, esquema propio")
+  ContainerDb(dbFlo, "Base Flota", "Series de tiempo", "Posiciones y estados")
+
+  ContainerQueue(broker, "Broker de eventos", "Apache Kafka", "Hechos de negocio con retención")
+  ContainerDb(proy, "Proyección de lectura", "Base documental", "Vista del dashboard; nunca es fuente")
+  ContainerDb(lake, "Lakehouse", "Almacenamiento de objetos + tablas abiertas", "Histórico y analítica")
+}
+
+Rel(usuarios, web, "Usa")
+Rel(web, bff, "Consultas y acciones", "síncrona")
+Rel(bff, idp, "Verifica identidad y rol", "síncrona")
+Rel(bff, proy, "Lee indicadores y vistas", "síncrona")
+Rel(bff, catalogo, "Administra catálogo", "síncrona")
+Rel(bff, inventario, "Recepciones, consultas y ajustes", "síncrona")
+Rel(bff, reposicion, "Aprueba o rechaza sugerencias", "síncrona")
+Rel(bff, fulfillment, "Gestiona pedidos y preparación", "síncrona")
+
+Rel(inventario, catalogo, "Valida SKU y ubicación", "síncrona")
+Rel(fulfillment, inventario, "Reserva y consume stock (FEFO)", "síncrona")
+Rel(reposicion, inventario, "Lee disponible autorizado al aprobar", "síncrona")
+Rel(fulfillment, flota, "Solicita despacho (Circuit Breaker)", "síncrona")
+
+Rel(catalogo, dbCat, "Lee y escribe")
+Rel(inventario, dbInv, "Lee y escribe (movimiento + saldo + Outbox)")
+Rel(reposicion, dbRep, "Lee y escribe")
+Rel(fulfillment, dbFul, "Lee y escribe")
+Rel(flota, dbFlo, "Lee y escribe")
+
+Rel(inventario, broker, "Publica hechos vía Outbox", "asíncrona")
+Rel(reposicion, broker, "Publica alertas y órdenes", "asíncrona")
+Rel(fulfillment, broker, "Publica estados del pedido", "asíncrona")
+Rel(flota, broker, "Publica progreso y despacho completado", "asíncrona")
+Rel(broker, reposicion, "Saldo cambiado / Recepción registrada", "asíncrona")
+Rel(broker, fulfillment, "Despacho completado", "asíncrona")
+Rel(broker, proy, "Actualiza la vista", "asíncrona")
+Rel(broker, lake, "Alimenta el histórico", "asíncrona")
+
+Rel(amr, gateway, "Posición y estado cada 2 s", "asíncrona")
+Rel(transportistas, gateway, "Posición cada 60 s", "asíncrona")
+Rel(gateway, flota, "Telemetría normalizada", "asíncrona")
+Rel(flota, transportistas, "Solicita recogidas (Adapter)", "síncrona")
+Rel(flota, amr, "Asigna tareas", "síncrona")
+Rel(catalogo, erp, "Sincroniza maestros (capa anticorrupción)", "asíncrona")
+
+SHOW_LEGEND()
+@enduml

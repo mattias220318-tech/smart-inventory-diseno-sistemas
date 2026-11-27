@@ -6,10 +6,10 @@
 | Rol responsable | Mattias Carvajal |
 | Elaborado por | Mattias Carvajal |
 | Revisión | Revisión integral HA-20 |
-| Versión | 1.0 |
+| Versión | 1.1 |
 | Fecha | 2026-11-27 |
 
-Se justifican **6 patrones** (el mínimo es 4). Cada uno resuelve un problema concreto de Smart Inventory y declara sus costos y límites.
+Se justifican **8 patrones** (el mínimo es 4). Cada uno resuelve un problema concreto de Smart Inventory y declara sus costos y límites.
 
 ## Resumen
 
@@ -21,6 +21,8 @@ Se justifican **6 patrones** (el mínimo es 4). Cada uno resuelve un problema co
 | P4 | State | Transiciones inválidas de pedido, reserva y orden de compra | Fulfillment, Inventario, Reposición | HA-10 |
 | P5 | Strategy | Las reglas FEFO y de reposición cambian según el negocio | Inventario (AsignadorLotes), Reposición (CalculadoraReposicion) | ADR-007 |
 | P6 | Circuit Breaker + reintento idempotente | Flota o transportistas inestables bloquean pedidos | Fulfillment → Flota; Flota → transportistas | ADR-006 |
+| P7 | Observer (publicador / suscriptor) | Inventario tendría que conocer y llamar a cada capacidad interesada en sus cambios | Broker de eventos: publicadores y suscriptores | ADR-003, ADR-005 |
+| P8 | Command | Permisos, auditoría e idempotencia repetidos en cada acción del usuario | Capa de aplicación (despachador de comandos) | ADR-002, ADR-005 |
 
 ---
 
@@ -173,9 +175,77 @@ SemiAbierto --> Abierto : llamada de prueba falla
 @enduml
 ```
 
+## P7. Observer (publicador / suscriptor)
+
+- **Problema.** Cuando Inventario cambia un saldo, varias capacidades deben reaccionar: Reposición revisa el mínimo, la proyección actualiza el dashboard y el Lakehouse guarda el histórico. Si Inventario llamara a cada una, tendría que conocerlas a todas, y cada consumidor nuevo obligaría a modificar Inventario.
+- **Ubicación.** Broker de eventos (C4 nivel 2). Publicadores: Inventario, Reposición, Fulfillment y Flota. Suscriptores: Reposición ("Saldo cambiado", "Recepción registrada"), Fulfillment ("Despacho completado"), proyección de lectura y Lakehouse (todos los hechos). Flujos A, B y C. En el [prototipo](../../prototipo/index.html), `Broker.subscribe`.
+- **Cómo funciona aquí.** El publicador emite el hecho sin saber quién lo escucha. Cada suscriptor se registra para los tipos de hecho que le interesan y reacciona por su cuenta. En un sistema distribuido, Observer toma la forma de publicación/suscripción a través del broker; la entrega segura la da el Outbox (P2).
+- **Beneficios.** Agregar un consumidor (por ejemplo, Analítica) no cambia a Inventario; el publicador no espera a los suscriptores.
+- **Costos.** El recorrido de un hecho es más difícil de seguir; los suscriptores ven los datos con unos segundos de retraso (consistencia eventual).
+- **Límites.** No sirve cuando el que llama necesita respuesta inmediata (la reserva es síncrona, ADR-004). Un suscriptor nunca escribe los datos del publicador: solo actualiza los suyos.
+- **Alternativa descartada.** Que Inventario llame directamente a Reposición, a la proyección y al Lakehouse: acopla a Inventario con todos y su disponibilidad con la de ellos.
+- **ADR.** ADR-003, ADR-005.
+
+```plantuml
+@startuml
+interface Suscriptor {
+  +alRecibir(hecho)
+}
+class Broker {
+  +suscribir(tipo, suscriptor)
+  +publicar(hecho)
+}
+class Inventario
+class Reposicion
+class ProyeccionLectura
+class Lakehouse
+Inventario --> Broker : publica "Saldo cambiado"
+Broker o-- Suscriptor
+Reposicion ..|> Suscriptor
+ProyeccionLectura ..|> Suscriptor
+Lakehouse ..|> Suscriptor
+@enduml
+```
+
+## P8. Command
+
+- **Problema.** Las acciones del usuario (registrar recepción, ajustar stock, aprobar una compra, reservar, confirmar picking, solicitar despacho) necesitan las mismas reglas: verificar identidad y rol, dejar auditoría de quién hizo qué, llevar un identificador único para reintentar sin duplicar y llegar a la capacidad dueña. Si cada pantalla lo resuelve a su manera, las reglas se repiten y la auditoría se olvida.
+- **Ubicación.** Capa de aplicación (BFF). Cada acción es un objeto comando (`RegistrarRecepcion`, `AjustarStock`, `AprobarSugerencia`, `ReservarPedido`, `ConfirmarPicking`, `SolicitarDespacho`) con actor, datos e identificador. Un despachador de comandos verifica el permiso (HU-15), registra la auditoría y entrega el comando al manejador de la capacidad dueña. Flujos A, B y C. En el [prototipo](../../prototipo/index.html), `BusComandos`.
+- **Cómo funciona aquí.** El dashboard no llama a los servicios: crea un comando y lo envía al despachador. El manejador de la capacidad dueña aplica las reglas de negocio. El resultado y el comando quedan en el historial.
+- **Beneficios.** Permisos y auditoría en un solo lugar (QS-SEG-01 a 03); el identificador del comando permite reintentar sin duplicar; agregar una acción es agregar un comando y su manejador, sin tocar los demás (O de SOLID).
+- **Costos.** Una clase por comando y un paso de indirección más.
+- **Límites.** Las consultas no son comandos: van a la proyección (CQRS, P3). El comando no contiene reglas de negocio; esas viven en la capacidad dueña. Las operaciones con efecto físico no se "deshacen": se compensan con otro comando (por ejemplo, un ajuste).
+- **Alternativa descartada.** Que cada botón del dashboard llame directamente al servicio: permisos y auditoría repartidos y fáciles de olvidar.
+- **ADR.** ADR-002, ADR-005.
+
+```plantuml
+@startuml
+interface Comando {
+  +id
+  +actor
+  +datos
+}
+class BusComandos {
+  +ejecutar(comando)
+}
+interface Manejador {
+  +manejar(comando)
+}
+class RegistrarRecepcion
+class AprobarSugerencia
+class ManejadorInventario
+class ManejadorReposicion
+RegistrarRecepcion ..|> Comando
+AprobarSugerencia ..|> Comando
+BusComandos --> Manejador : verifica rol, audita y entrega
+ManejadorInventario ..|> Manejador
+ManejadorReposicion ..|> Manejador
+@enduml
+```
+
 ## Lista de verificación
 
-- [x] 6 patrones (mínimo 4).
+- [x] 8 patrones (mínimo 4).
 - [x] Cada uno con problema, ubicación (componente y flujo), funcionamiento, beneficios, costos, límites, alternativa descartada y ADR.
 - [x] Cada uno con un diagrama pequeño.
 - [x] Cada patrón ubicado en un componente del C4 (ver [revisión integral](../trazabilidad/revision-integral.md)).
@@ -187,3 +257,4 @@ SemiAbierto --> Abierto : llamada de prueba falla
 |---|---|---|---|
 | 0.1 | 2026-11-24 | Primera versión | HA-14 |
 | 1.0 | 2026-11-27 | Encabezado común, nombres alineados con el glosario y el C4 nivel 2 | HA-20 |
+| 1.1 | 2026-11-27 | Se agregan P7 Observer y P8 Command, ambos implementados en el prototipo | HA-14 |

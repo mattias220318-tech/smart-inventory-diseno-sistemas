@@ -20,7 +20,7 @@ Diapositivas: [Presentacion_Smart_Inventory.pptx](Presentacion_Smart_Inventory.p
 | 5:00–6:00 | 10 | Flujo B: alerta, fórmula de reposición y aprobación | Briana Palacios (PO) |
 | 6:00–7:30 | 11 | Flujo C: regla FEFO con ejemplo, doble asignación y Circuit Breaker | Mattias Carvajal (diseño) |
 | 7:30–8:30 | 12 | Estados y matriz de 28 interacciones | José Rosero (diseño) |
-| 8:30–11:00 | 13–15 | Requisitos de calidad, 6 patrones y SOLID | Mattias Carvajal (diseño) |
+| 8:30–11:00 | 13–15 | Requisitos de calidad, 8 patrones y SOLID | Mattias Carvajal (diseño) |
 | 11:00–13:00 | 16–19 | ADR y versionamiento; dashboard interno y externo; prototipo navegable | José Rosero (diseño) |
 | 13:00–15:00 | 20–22 | Sprints y velocidad, recorrido integral y trazabilidad, cierre | Ramsés Díaz (SM) |
 

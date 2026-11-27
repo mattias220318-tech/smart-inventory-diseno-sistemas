@@ -35,6 +35,8 @@ Revisión de consistencia de todo el paquete antes de la versión diseno-v1.0. A
 | P4 State | ServicioReservas (Inventario), ServicioPedidos (Fulfillment); estados de la orden en Reposición | Vinculado a HA-10 |
 | P5 Strategy | AsignadorLotes (Inventario); CalculadoraReposicion (Reposición) | ADR-007 |
 | P6 Circuit Breaker | AdaptadorFlota + Circuit Breaker (Fulfillment) | ADR-006 |
+| P7 Observer | Broker de eventos (C4 nivel 2): publicadores y suscriptores | ADR-003, ADR-005 |
+| P8 Command | Capa de aplicación / BFF (C4 nivel 2): despachador de comandos | ADR-002, ADR-005 |
 
 ## 3. Hallazgos y correcciones
 

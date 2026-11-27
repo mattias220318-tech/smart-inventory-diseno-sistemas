@@ -1,0 +1,33 @@
+' HA-04 · Mapa de contextos (DDD)
+' Rol responsable: Sebastián Granja · Elaborado por: Mattias Carvajal, con asistencia de IA · Versión 1.0 · 2026-11-27
+@startuml mapa-contextos
+title Mapa de contextos de Smart Inventory
+left to right direction
+skinparam componentStyle rectangle
+
+component "Catálogo" as cat
+component "Inventario" as inv
+component "Reposición y compras" as rep
+component "Fulfillment" as ful
+component "Flota" as flo
+component "Proyección de lectura\n(Dashboard)" as proy
+component "Analítica" as ana
+component "ERP" as erp #lightgray
+component "Transportistas" as tra #lightgray
+component "Plataforma AMR" as amr #lightgray
+
+erp --> cat : capa anticorrupción
+cat --> inv : proveedor → cliente\n(SKU y ubicaciones)
+inv --> rep : publicador → suscriptor\n("Saldo cambiado")
+inv --> ful : proveedor → cliente\n(reserva FEFO)
+ful --> flo : cliente → proveedor\n(solicitud de despacho)
+flo --> ful : publicador → suscriptor\n("Despacho completado")
+flo --> tra : capa anticorrupción (Adapter)
+flo --> amr : capa anticorrupción (Adapter)
+rep --> erp : capa anticorrupción
+inv --> proy : conformista de los hechos
+rep --> proy : conformista de los hechos
+ful --> proy : conformista de los hechos
+flo --> proy : conformista de los hechos
+inv --> ana : conformista de los hechos
+@enduml

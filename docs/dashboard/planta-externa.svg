@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Arial, Helvetica, sans-serif">
+  <title>Smart Inventory — Planta externa (maqueta con datos ilustrativos)</title>
+  <rect width="1280" height="800" fill="#f4f6f8"/>
+
+  <!-- Barra superior -->
+  <rect width="1280" height="56" fill="#1f3b57"/>
+  <text x="24" y="35" font-size="20" font-weight="bold" fill="#fff">Smart Inventory</text>
+  <text x="210" y="35" font-size="14" fill="#c9d6e3">Bodega Central · Planta externa</text>
+  <rect x="930" y="16" width="326" height="26" rx="13" fill="#7a4b00"/>
+  <circle cx="948" cy="29" r="5" fill="#f0ad4e"/>
+  <text x="960" y="34" font-size="13" fill="#fff">Datos con 18 s de antigüedad</text>
+
+  <!-- Pestañas -->
+  <rect y="56" width="1280" height="40" fill="#fff"/>
+  <g font-size="14" fill="#44546a">
+    <text x="24" y="81">Inventario</text>
+    <text x="124" y="81">Reposición</text>
+    <text x="234" y="81">Pedidos</text>
+    <text x="318" y="81">Lotes</text>
+    <text x="388" y="81">Planta interna</text>
+    <text x="512" y="81" font-weight="bold" fill="#1f3b57">Planta externa</text>
+    <text x="638" y="81">Analítica</text>
+  </g>
+  <rect x="508" y="92" width="116" height="4" fill="#1f6fb2"/>
+
+  <!-- Indicadores -->
+  <g font-size="12" fill="#5b6b7c">
+    <rect x="24" y="110" width="200" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="38" y="132">Muelles ocupados</text>
+    <text x="38" y="164" font-size="24" font-weight="bold" fill="#1f3b57">4 / 6</text>
+    <rect x="236" y="110" width="200" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="250" y="132">Camiones en espera</text>
+    <text x="250" y="164" font-size="24" font-weight="bold" fill="#d9822b">3</text>
+    <rect x="448" y="110" width="200" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="462" y="132">Espera promedio</text>
+    <text x="462" y="164" font-size="24" font-weight="bold" fill="#1f3b57">18 min</text>
+    <rect x="660" y="110" width="200" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="674" y="132">Despachos a tiempo (hoy)</text>
+    <text x="674" y="164" font-size="24" font-weight="bold" fill="#2d8a3e">96 %</text>
+    <rect x="872" y="110" width="200" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="886" y="132">Pedidos en curso</text>
+    <text x="886" y="164" font-size="24" font-weight="bold" fill="#1f3b57">46</text>
+    <rect x="1084" y="110" width="172" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="1098" y="132">SKU bajo mínimo</text>
+    <text x="1098" y="164" font-size="24" font-weight="bold" fill="#d9822b">7</text>
+  </g>
+
+  <!-- Barra de alertas -->
+  <rect x="24" y="196" width="260" height="580" rx="8" fill="#fff" stroke="#dde3ea"/>
+  <text x="40" y="222" font-size="15" font-weight="bold" fill="#1f3b57">Alertas</text>
+  <g font-size="12">
+    <rect x="36" y="236" width="236" height="62" rx="6" fill="#fdecea"/>
+    <text x="48" y="256" font-weight="bold" fill="#c0392b">Camión PBA-4412 espera 35 min</text>
+    <text x="48" y="274" fill="#5b6b7c">Zona de espera · pedido P-8790</text>
+    <text x="48" y="290" fill="#1f6fb2">Asignar muelle →</text>
+    <rect x="36" y="308" width="236" height="62" rx="6" fill="#fff4e5"/>
+    <text x="48" y="328" font-weight="bold" fill="#b36200">Transportista sin respuesta</text>
+    <text x="48" y="346" fill="#5b6b7c">Despachos en espera de reintento: 2</text>
+    <text x="48" y="362" fill="#1f6fb2">Ver pedidos →</text>
+    <rect x="36" y="380" width="236" height="62" rx="6" fill="#fff4e5"/>
+    <text x="48" y="400" font-weight="bold" fill="#b36200">SKU-1042 bajo mínimo</text>
+    <text x="48" y="418" fill="#5b6b7c">Disponible 90 / mínimo 100</text>
+    <text x="48" y="434" fill="#1f6fb2">Ver sugerencia de reposición →</text>
+  </g>
+  <text x="40" y="482" font-size="15" font-weight="bold" fill="#1f3b57">Próximas llegadas</text>
+  <g font-size="12" fill="#44546a">
+    <text x="40" y="508">PCF-2210 · proveedor</text><text x="208" y="508" font-weight="bold">10:55</text>
+    <text x="40" y="532">GYE-0931 · despacho</text><text x="208" y="532" font-weight="bold">11:10</text>
+    <text x="40" y="556">PBA-7781 · proveedor</text><text x="208" y="556" font-weight="bold">11:25</text>
+    <text x="40" y="580">PCH-1120 · despacho</text><text x="208" y="580" font-weight="bold">11:40</text>
+  </g>
+
+  <!-- Mapa exterior -->
+  <rect x="300" y="196" width="956" height="580" rx="8" fill="#fff" stroke="#dde3ea"/>
+  <text x="316" y="222" font-size="15" font-weight="bold" fill="#1f3b57">Patio exterior — vista de planta</text>
+
+  <!-- Edificio y muelles -->
+  <rect x="316" y="240" width="924" height="110" fill="#dfe6ee" stroke="#9fb3c8"/>
+  <text x="330" y="262" font-size="13" font-weight="bold" fill="#1f3b57">Bodega Central (fachada de muelles)</text>
+  <g font-size="12" font-weight="bold" text-anchor="middle">
+    <rect x="360" y="290" width="120" height="60" fill="#e74c3c"/><text x="420" y="318" fill="#fff">D1</text><text x="420" y="336" fill="#fff" font-weight="normal" font-size="11">Ocupado</text>
+    <rect x="500" y="290" width="120" height="60" fill="#e74c3c"/><text x="560" y="318" fill="#fff">D2</text><text x="560" y="336" fill="#fff" font-weight="normal" font-size="11">Ocupado</text>
+    <rect x="640" y="290" width="120" height="60" fill="#4caf50"/><text x="700" y="318" fill="#fff">D3</text><text x="700" y="336" fill="#fff" font-weight="normal" font-size="11">Libre</text>
+    <rect x="780" y="290" width="120" height="60" fill="#f0ad4e"/><text x="840" y="318" fill="#fff">D4</text><text x="840" y="336" fill="#fff" font-weight="normal" font-size="11">Reservado 11:10</text>
+    <rect x="920" y="290" width="120" height="60" fill="#e74c3c"/><text x="980" y="318" fill="#fff">D5</text><text x="980" y="336" fill="#fff" font-weight="normal" font-size="11">Ocupado</text>
+    <rect x="1060" y="290" width="120" height="60" fill="#e74c3c"/><text x="1120" y="318" fill="#fff">D6</text><text x="1120" y="336" fill="#fff" font-weight="normal" font-size="11">Ocupado</text>
+  </g>
+
+  <!-- Patio -->
+  <rect x="316" y="360" width="924" height="250" fill="#eef1f4" stroke="#9fb3c8" stroke-dasharray="6 4"/>
+  <text x="330" y="598" font-size="13" font-weight="bold" fill="#1f3b57">Patio de maniobras</text>
+
+  <!-- Camiones atracados -->
+  <g font-size="10" text-anchor="middle">
+    <rect x="395" y="360" width="50" height="90" rx="4" fill="#1f6fb2"/><text x="420" y="410" fill="#fff">PBB-3310</text>
+    <rect x="535" y="360" width="50" height="90" rx="4" fill="#1f6fb2"/><text x="560" y="410" fill="#fff">GYE-5521</text>
+    <rect x="955" y="360" width="50" height="90" rx="4" fill="#1f6fb2"/><text x="980" y="410" fill="#fff">PCF-8810</text>
+    <rect x="1095" y="360" width="50" height="90" rx="4" fill="#1f6fb2"/><text x="1120" y="410" fill="#fff">PBA-1208</text>
+  </g>
+  <g font-size="11" fill="#44546a">
+    <text x="372" y="468">Carga 70 % · sale 11:05</text>
+    <text x="512" y="468">Descarga · termina 10:58</text>
+    <text x="932" y="468">Carga 30 % · sale 11:30</text>
+    <text x="1072" y="468">Carga 90 % · sale 10:50</text>
+  </g>
+
+  <!-- Camión en maniobra hacia D3 -->
+  <path d="M 700 600 L 700 470" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+  <rect x="670" y="520" width="60" height="34" rx="4" fill="#2e86de"/><text x="700" y="541" font-size="10" fill="#fff" text-anchor="middle">PCH-0045</text>
+  <text x="740" y="541" font-size="11" fill="#44546a">En maniobra a D3 · llega 10:46</text>
+
+  <!-- Zona de espera y acceso -->
+  <rect x="316" y="620" width="560" height="140" fill="#fff4e5" stroke="#f0ad4e" stroke-dasharray="6 4"/>
+  <text x="330" y="642" font-size="13" font-weight="bold" fill="#8a5a00">Zona de espera</text>
+  <g font-size="10" fill="#fff" text-anchor="middle">
+    <rect x="340" y="660" width="90" height="34" rx="4" fill="#d9822b"/><text x="385" y="681">PBA-4412</text>
+    <rect x="450" y="660" width="90" height="34" rx="4" fill="#d9822b"/><text x="495" y="681">GYE-0931</text>
+    <rect x="560" y="660" width="90" height="34" rx="4" fill="#d9822b"/><text x="605" y="681">PCF-2210</text>
+  </g>
+  <g font-size="11" fill="#8a5a00">
+    <text x="340" y="714">35 min · despacho</text>
+    <text x="450" y="714">12 min · despacho</text>
+    <text x="560" y="714">6 min · proveedor</text>
+  </g>
+
+  <rect x="900" y="620" width="340" height="140" fill="#f3f9f1" stroke="#9fb3c8" stroke-dasharray="6 4"/>
+  <text x="914" y="642" font-size="13" font-weight="bold" fill="#2d6a2d">Acceso y garita</text>
+  <rect x="930" y="664" width="120" height="70" fill="#dcefd6"/><text x="990" y="704" font-size="11" fill="#2d6a2d" text-anchor="middle">Garita</text>
+  <path d="M 1070 700 L 1220 700" stroke="#2d6a2d" stroke-width="3"/>
+  <text x="1080" y="690" font-size="11" fill="#2d6a2d">Entrada / salida</text>
+
+  <!-- Leyenda -->
+  <g font-size="11" fill="#44546a">
+    <rect x="1060" y="510" width="14" height="14" fill="#4caf50"/><text x="1080" y="522">Muelle libre</text>
+    <rect x="1060" y="532" width="14" height="14" fill="#f0ad4e"/><text x="1080" y="544">Reservado</text>
+    <rect x="1160" y="510" width="14" height="14" fill="#e74c3c"/><text x="1180" y="522">Ocupado</text>
+    <rect x="1160" y="532" width="14" height="14" fill="#d9822b"/><text x="1180" y="544">En espera</text>
+  </g>
+  <text x="1150" y="600" font-size="10" fill="#8a96a3">Datos ilustrativos</text>
+</svg>

@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="Arial, Helvetica, sans-serif">
+  <title>Smart Inventory — Planta interna (maqueta con datos ilustrativos)</title>
+  <rect width="1280" height="800" fill="#f4f6f8"/>
+
+  <!-- Barra superior -->
+  <rect width="1280" height="56" fill="#1f3b57"/>
+  <text x="24" y="35" font-size="20" font-weight="bold" fill="#fff">Smart Inventory</text>
+  <text x="210" y="35" font-size="14" fill="#c9d6e3">Bodega Central · Planta interna</text>
+  <rect x="960" y="16" width="296" height="26" rx="13" fill="#2e5577"/>
+  <circle cx="978" cy="29" r="5" fill="#4caf50"/>
+  <text x="990" y="34" font-size="13" fill="#fff">Datos actualizados hace 3 s</text>
+
+  <!-- Pestañas -->
+  <rect y="56" width="1280" height="40" fill="#fff"/>
+  <g font-size="14" fill="#44546a">
+    <text x="24" y="81">Inventario</text>
+    <text x="124" y="81">Reposición</text>
+    <text x="234" y="81">Pedidos</text>
+    <text x="318" y="81">Lotes</text>
+    <text x="388" y="81" font-weight="bold" fill="#1f3b57">Planta interna</text>
+    <text x="512" y="81">Planta externa</text>
+    <text x="638" y="81">Analítica</text>
+  </g>
+  <rect x="384" y="92" width="112" height="4" fill="#1f6fb2"/>
+
+  <!-- Indicadores -->
+  <g font-size="12" fill="#5b6b7c">
+    <rect x="24" y="110" width="170" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="38" y="132">Stock disponible</text>
+    <text x="38" y="164" font-size="24" font-weight="bold" fill="#1f3b57">12.480</text>
+    <rect x="206" y="110" width="170" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="220" y="132">Reservado</text>
+    <text x="220" y="164" font-size="24" font-weight="bold" fill="#1f3b57">1.920</text>
+    <rect x="388" y="110" width="170" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="402" y="132">SKU bajo mínimo</text>
+    <text x="402" y="164" font-size="24" font-weight="bold" fill="#d9822b">7</text>
+    <rect x="570" y="110" width="170" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="584" y="132">Lotes por vencer (30 d)</text>
+    <text x="584" y="164" font-size="24" font-weight="bold" fill="#c0392b">14</text>
+    <rect x="752" y="110" width="170" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="766" y="132">Pedidos en curso</text>
+    <text x="766" y="164" font-size="24" font-weight="bold" fill="#1f3b57">46</text>
+    <rect x="934" y="110" width="150" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="948" y="132">AMR activos</text>
+    <text x="948" y="164" font-size="24" font-weight="bold" fill="#1f3b57">32/40</text>
+    <rect x="1096" y="110" width="160" height="70" rx="8" fill="#fff" stroke="#dde3ea"/>
+    <text x="1110" y="132">OC por aprobar</text>
+    <text x="1110" y="164" font-size="24" font-weight="bold" fill="#1f3b57">3</text>
+  </g>
+
+  <!-- Barra de alertas -->
+  <rect x="24" y="196" width="260" height="580" rx="8" fill="#fff" stroke="#dde3ea"/>
+  <text x="40" y="222" font-size="15" font-weight="bold" fill="#1f3b57">Alertas</text>
+  <g font-size="12">
+    <rect x="36" y="236" width="236" height="62" rx="6" fill="#fdecea"/>
+    <text x="48" y="256" font-weight="bold" fill="#c0392b">Lote L-2291 vence en 6 días</text>
+    <text x="48" y="274" fill="#5b6b7c">Rack B-04 · 120 u · Yogur 1 L</text>
+    <text x="48" y="290" fill="#1f6fb2">Ver lote →</text>
+    <rect x="36" y="308" width="236" height="62" rx="6" fill="#fff4e5"/>
+    <text x="48" y="328" font-weight="bold" fill="#b36200">SKU-1042 bajo mínimo</text>
+    <text x="48" y="346" fill="#5b6b7c">Disponible 90 / mínimo 100</text>
+    <text x="48" y="362" fill="#1f6fb2">Ver sugerencia de reposición →</text>
+    <rect x="36" y="380" width="236" height="62" rx="6" fill="#fff4e5"/>
+    <text x="48" y="400" font-weight="bold" fill="#b36200">AMR-17 sin señal</text>
+    <text x="48" y="418" fill="#5b6b7c">Última posición 10:41:12 · pasillo 3</text>
+    <text x="48" y="434" fill="#1f6fb2">Ver en el mapa →</text>
+    <rect x="36" y="452" width="236" height="62" rx="6" fill="#eaf3fb"/>
+    <text x="48" y="472" font-weight="bold" fill="#1f6fb2">Pedido P-8812 reserva parcial</text>
+    <text x="48" y="490" fill="#5b6b7c">Faltan 12 u de SKU-0870</text>
+    <text x="48" y="506" fill="#1f6fb2">Ver pedido →</text>
+  </g>
+  <text x="40" y="548" font-size="15" font-weight="bold" fill="#1f3b57">Flujo de pedidos</text>
+  <g font-size="12" fill="#44546a">
+    <text x="40" y="574">Creado</text><rect x="150" y="563" width="40" height="14" fill="#9fb3c8"/><text x="196" y="574">8</text>
+    <text x="40" y="598">Reservado</text><rect x="150" y="587" width="60" height="14" fill="#6c8eb0"/><text x="216" y="598">12</text>
+    <text x="40" y="622">En preparación</text><rect x="150" y="611" width="80" height="14" fill="#1f6fb2"/><text x="236" y="622">16</text>
+    <text x="40" y="646">Preparado</text><rect x="150" y="635" width="30" height="14" fill="#2e86de"/><text x="186" y="646">6</text>
+    <text x="40" y="670">Despacho solic.</text><rect x="150" y="659" width="20" height="14" fill="#4caf50"/><text x="176" y="670">4</text>
+  </g>
+
+  <!-- Mapa de la bodega -->
+  <rect x="300" y="196" width="956" height="580" rx="8" fill="#fff" stroke="#dde3ea"/>
+  <text x="316" y="222" font-size="15" font-weight="bold" fill="#1f3b57">Bodega Central — vista de planta</text>
+
+  <!-- Zonas -->
+  <rect x="316" y="240" width="150" height="520" fill="#e8f1fa" stroke="#9fb3c8" stroke-dasharray="6 4"/>
+  <text x="330" y="262" font-size="13" font-weight="bold" fill="#1f3b57">Recepción</text>
+  <rect x="330" y="290" width="120" height="40" fill="#cfe0f1"/><text x="342" y="315" font-size="11" fill="#1f3b57">Muelle R1</text>
+  <rect x="330" y="350" width="120" height="40" fill="#cfe0f1"/><text x="342" y="375" font-size="11" fill="#1f3b57">Muelle R2</text>
+  <rect x="330" y="420" width="50" height="40" fill="#b9cfe6"/><rect x="390" y="420" width="50" height="40" fill="#b9cfe6"/>
+  <text x="332" y="482" font-size="11" fill="#5b6b7c">Pallets por ubicar</text>
+
+  <rect x="480" y="240" width="560" height="380" fill="#fafbfc" stroke="#9fb3c8" stroke-dasharray="6 4"/>
+  <text x="494" y="262" font-size="13" font-weight="bold" fill="#1f3b57">Almacenamiento (racks)</text>
+
+  <!-- Racks: 4 filas x 8 posiciones -->
+  <g font-size="10" fill="#fff" text-anchor="middle">
+    <text x="470" y="300" fill="#5b6b7c" text-anchor="end">A</text>
+    <rect x="500" y="284" width="58" height="30" fill="#4caf50"/><rect x="564" y="284" width="58" height="30" fill="#4caf50"/>
+    <rect x="628" y="284" width="58" height="30" fill="#f0ad4e"/><rect x="692" y="284" width="58" height="30" fill="#4caf50"/>
+    <rect x="756" y="284" width="58" height="30" fill="#4caf50"/><rect x="820" y="284" width="58" height="30" fill="#cfd8e3"/>
+    <rect x="884" y="284" width="58" height="30" fill="#4caf50"/><rect x="948" y="284" width="58" height="30" fill="#f0ad4e"/>
+    <text x="529" y="303">L-2310</text><text x="593" y="303">L-2302</text><text x="657" y="303">L-2250</text><text x="721" y="303">L-2318</text>
+    <text x="785" y="303">L-2320</text><text x="913" y="303">L-2301</text><text x="977" y="303">L-2262</text>
+
+    <text x="470" y="370" fill="#5b6b7c" text-anchor="end">B</text>
+    <rect x="500" y="354" width="58" height="30" fill="#4caf50"/><rect x="564" y="354" width="58" height="30" fill="#f0ad4e"/>
+    <rect x="628" y="354" width="58" height="30" fill="#4caf50"/><rect x="692" y="354" width="58" height="30" fill="#e74c3c"/>
+    <rect x="756" y="354" width="58" height="30" fill="#4caf50"/><rect x="820" y="354" width="58" height="30" fill="#4caf50"/>
+    <rect x="884" y="354" width="58" height="30" fill="#cfd8e3"/><rect x="948" y="354" width="58" height="30" fill="#4caf50"/>
+    <text x="529" y="373">L-2311</text><text x="593" y="373">L-2271</text><text x="657" y="373">L-2305</text><text x="721" y="373">L-2291</text>
+    <text x="785" y="373">L-2315</text><text x="849" y="373">L-2309</text><text x="977" y="373">L-2317</text>
+
+    <text x="470" y="440" fill="#5b6b7c" text-anchor="end">C</text>
+    <rect x="500" y="424" width="58" height="30" fill="#e74c3c"/><rect x="564" y="424" width="58" height="30" fill="#4caf50"/>
+    <rect x="628" y="424" width="58" height="30" fill="#4caf50"/><rect x="692" y="424" width="58" height="30" fill="#4caf50"/>
+    <rect x="756" y="424" width="58" height="30" fill="#f0ad4e"/><rect x="820" y="424" width="58" height="30" fill="#4caf50"/>
+    <rect x="884" y="424" width="58" height="30" fill="#4caf50"/><rect x="948" y="424" width="58" height="30" fill="#cfd8e3"/>
+    <text x="529" y="443">L-2240</text><text x="593" y="443">L-2312</text><text x="657" y="443">L-2306</text><text x="721" y="443">L-2319</text>
+    <text x="785" y="443">L-2266</text><text x="849" y="443">L-2308</text><text x="913" y="443">L-2314</text>
+
+    <text x="470" y="510" fill="#5b6b7c" text-anchor="end">D</text>
+    <rect x="500" y="494" width="58" height="30" fill="#4caf50"/><rect x="564" y="494" width="58" height="30" fill="#4caf50"/>
+    <rect x="628" y="494" width="58" height="30" fill="#cfd8e3"/><rect x="692" y="494" width="58" height="30" fill="#4caf50"/>
+    <rect x="756" y="494" width="58" height="30" fill="#4caf50"/><rect x="820" y="494" width="58" height="30" fill="#f0ad4e"/>
+    <rect x="884" y="494" width="58" height="30" fill="#4caf50"/><rect x="948" y="494" width="58" height="30" fill="#4caf50"/>
+    <text x="529" y="513">L-2313</text><text x="593" y="513">L-2316</text><text x="721" y="513">L-2303</text>
+    <text x="785" y="513">L-2307</text><text x="849" y="513">L-2270</text><text x="913" y="513">L-2321</text><text x="977" y="513">L-2304</text>
+  </g>
+  <rect x="692" y="354" width="58" height="30" fill="none" stroke="#c0392b" stroke-width="3"/>
+
+  <!-- Picking y despacho -->
+  <rect x="480" y="636" width="560" height="124" fill="#f3f9f1" stroke="#9fb3c8" stroke-dasharray="6 4"/>
+  <text x="494" y="658" font-size="13" font-weight="bold" fill="#1f3b57">Zona de picking</text>
+  <rect x="500" y="672" width="100" height="70" fill="#dcefd6"/><text x="512" y="712" font-size="11" fill="#2d6a2d">Estación P1</text>
+  <rect x="620" y="672" width="100" height="70" fill="#dcefd6"/><text x="632" y="712" font-size="11" fill="#2d6a2d">Estación P2</text>
+  <rect x="740" y="672" width="100" height="70" fill="#dcefd6"/><text x="752" y="712" font-size="11" fill="#2d6a2d">Estación P3</text>
+
+  <rect x="1056" y="240" width="184" height="520" fill="#fdf6ec" stroke="#9fb3c8" stroke-dasharray="6 4"/>
+  <text x="1070" y="262" font-size="13" font-weight="bold" fill="#1f3b57">Despacho</text>
+  <rect x="1072" y="290" width="152" height="44" fill="#f6e3c6"/><text x="1084" y="317" font-size="11" fill="#8a5a00">Consolidación</text>
+  <rect x="1072" y="350" width="152" height="44" fill="#f6e3c6"/><text x="1084" y="377" font-size="11" fill="#8a5a00">Salida a muelles D1–D6</text>
+
+  <!-- AMR y rutas -->
+  <path d="M 395 440 L 470 440 L 470 404 L 721 404 L 721 384" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M 657 454 L 657 470 L 1010 470 L 1010 640 L 790 640 L 790 672" fill="none" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 4"/>
+  <g font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">
+    <circle cx="470" cy="420" r="12" fill="#1f6fb2"/><text x="470" y="424">05</text>
+    <circle cx="1010" cy="560" r="12" fill="#1f6fb2"/><text x="1010" y="564">12</text>
+    <circle cx="880" cy="404" r="12" fill="#1f6fb2"/><text x="880" y="408">09</text>
+    <circle cx="560" cy="600" r="12" fill="#9e9e9e"/><text x="560" y="604">17</text>
+  </g>
+  <text x="576" y="604" font-size="11" fill="#7a7a7a">AMR-17 sin señal (10:41:12)</text>
+
+  <!-- Leyenda -->
+  <g font-size="11" fill="#44546a">
+    <rect x="1072" y="430" width="14" height="14" fill="#4caf50"/><text x="1092" y="442">Vence en &gt; 60 días</text>
+    <rect x="1072" y="452" width="14" height="14" fill="#f0ad4e"/><text x="1092" y="464">Vence en 30–60 días</text>
+    <rect x="1072" y="474" width="14" height="14" fill="#e74c3c"/><text x="1092" y="486">Vence en &lt; 30 días</text>
+    <rect x="1072" y="496" width="14" height="14" fill="#cfd8e3"/><text x="1092" y="508">Ubicación libre</text>
+    <circle cx="1079" cy="525" r="7" fill="#1f6fb2"/><text x="1092" y="529">AMR activo</text>
+    <line x1="1072" y1="546" x2="1086" y2="546" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="4 3"/><text x="1092" y="550">Ruta asignada</text>
+  </g>
+  <text x="1070" y="740" font-size="10" fill="#8a96a3">Datos ilustrativos</text>
+</svg>
